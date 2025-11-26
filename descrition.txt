@@ -1,0 +1,93 @@
+Project Scope & Expectations
+
+
+
+To clarify, I’m not looking for you to extend or patch my prototype. You will be building a new, full production-quality platform using the stack you recommended (Django + PostgreSQL + AWS S3 + React).
+
+
+
+The core features we need for the first full version are:
+
+
+
+ChatGPT-Style Multi-Project Platform
+1) A main interface that functions and feels like ChatGPT
+2) A left sidebar with multiple projects (Pops up as you hover your cursor on the left wall of the browser window)
+3) Each project acting as a fully isolated workspace
+4) Ensuring the AI ONLY discusses the active project unless instructed otherwise
+5) Clean, elegant, modern front-end design
+
+
+
+Email Integration
+
+
+
+1) Full Gmail OAuth
+2) Ingestion of all emails into a structured email store
+3) Categorization of emails per project
+4) Ability to view emails inside the platform
+5) Ability to send emails from within the platform using the authenticated Gmail account (This needs to be coordinated so it's elegant and efficient with potential prompts from the system asking the end-user to add a subject line (recommending a subject), asking who the email will be sent to (Needs to have access to the built-in directory from your gmail/email account so you can add recipients easily, followed by the email you want to send out.
+
+
+
+Document & Data Storage
+1) Each project must have its own document repository
+2) All documents must be stored in S3 (AWS or as you see fit)
+3) Drawings, specifications, PDFs, images, spreadsheets, etc.
+4) The platform must retain ALL project data for historical reference
+5) Strict separation between projects (no data mixing)
+
+
+
+AI Processing
+1) Ability for the AI to reference all project-specific emails and documents
+2) The AI must provide recommendations and insights based strictly on the active project
+3) Ability to incorporate drawing/spec PDF text extraction
+4) Proper validation / context management to avoid content mixing
+5) This initial version should give me a fully usable construction management assistant that I can interact with daily while I refine and expand features over time.
+
+
+
+Dashboard / Home Page
+1) Active project overview (project name, dates, basic info)
+2) Quick access buttons to main features (Ask AI, Send Email, Upload Document)
+3) Recent activity notifications (new emails, document uploads, AI insights)
+4) Recent emails for the active project (categorized, with quick preview)
+5) Recent documents for the active project (with file type indicators)
+6) Recent AI chat sessions or insights for the active project
+7) Project-specific data only (strict isolation per project)
+8) Clean, organized layout that provides at-a-glance project status
+
+
+
+Requirements / Architecture Document
+
+
+
+As you mentioned, the next step is for you to prepare a requirements and architecture document.
+This should outline:
+1) The recommended tech stack
+2) System architecture diagram
+3) Backend structure
+4) Database schema (projects, documents, emails, chats, users, etc.)
+5) File storage structure
+6) Email pipeline architecture
+7) AI integration flow
+😎 Front-end component structure
+9) First-phase features & clear deliverables
+10) This document will serve as our shared blueprint going forward.
+
+
+
+Timeline & Expectations
+Before we start, I need clarity on:
+1) How long it will take you to prepare the architecture/requirements document
+2) What information, sample data, or access you need from me
+3) Your estimate for completing Phase 1:
+- Full Django backend
+- React UI
+- Multi-project structure
+- Document upload + S3 storage
+- Gmail ingestion
+- Basic AI chat for each project

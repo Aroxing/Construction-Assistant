@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Document - Construction Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="p-4 border-b border-gray-200">
+                <a href="documents-repository.html" class="text-sm text-gray-600 hover:text-gray-900 mb-2 block">← Back to Documents</a>
+                <h2 class="text-lg font-semibold text-gray-900">Upload</h2>
+                <a href="project-detail.html?project=1" class="text-xs text-gray-500 mt-1 hover:text-gray-900 transition">Downtown Office Building</a>
+            </div>
+        </div>
+
+        <!-- Upload Area -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+                <h1 class="text-lg font-semibold text-gray-900">Upload Document</h1>
+                <div class="flex items-center space-x-2">
+                    <a href="dashboard.html" class="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition">🏠 Dashboard</a>
+                    <a href="main-chat.html" class="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition">💬 Chat</a>
+                </div>
+            </header>
+
+            <!-- Upload Form -->
+            <div class="flex-1 overflow-y-auto bg-white">
+                <div class="max-w-3xl mx-auto px-6 py-8">
+                    <!-- Upload Zone -->
+                    <div class="border-2 border-dashed border-gray-300 rounded-xl p-12 text-center mb-6 hover:border-blue-500 hover:bg-blue-50 transition">
+                        <div class="mb-4">
+                            <span class="text-6xl">📤</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Drag and drop files here</h3>
+                        <p class="text-sm text-gray-600 mb-4">or</p>
+                        <button class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium">
+                            Browse Files
+                        </button>
+                        <p class="text-xs text-gray-500 mt-4">
+                            Supports: PDF, DWG, XLSX, DOCX, JPG, PNG (Max 50MB per file)
+                        </p>
+                    </div>
+
+                    <!-- Selected Files -->
+                    <div class="mb-6">
+                        <h3 class="text-sm font-semibold text-gray-900 mb-3">Selected Files (2)</h3>
+                        <div class="space-y-3">
+                            <!-- File Item -->
+                            <div class="flex items-center space-x-4 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                    <span class="text-2xl">📄</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">foundation-specs-rev3.pdf</p>
+                                    <p class="text-xs text-gray-500">3.8 MB • Uploading... 45%</p>
+                                    <div class="mt-2 w-full bg-gray-200 rounded-full h-1.5">
+                                        <div class="bg-blue-600 h-1.5 rounded-full" style="width: 45%"></div>
+                                    </div>
+                                </div>
+                                <button class="text-red-600 hover:text-red-700">
+                                    ✕
+                                </button>
+                            </div>
+
+                            <!-- File Item -->
+                            <div class="flex items-center space-x-4 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <span class="text-2xl">🏗️</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">structural-drawings-level-2.dwg</p>
+                                    <p class="text-xs text-gray-500">6.2 MB • Ready</p>
+                                </div>
+                                <button class="text-red-600 hover:text-red-700">
+                                    ✕
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Document Details Form -->
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6">
+                        <h3 class="text-sm font-semibold text-gray-900 mb-4">Document Details</h3>
+                        
+                        <!-- Document Name -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Document Name</label>
+                            <input 
+                                type="text" 
+                                placeholder="Enter document name..."
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            />
+                        </div>
+
+                        <!-- Document Type -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Document Type</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option>Select type...</option>
+                                <option>Specification</option>
+                                <option>Drawing</option>
+                                <option>PDF Document</option>
+                                <option>Spreadsheet</option>
+                                <option>Image</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                            <div class="flex flex-wrap gap-2">
+                                <button class="px-3 py-1 bg-blue-600 text-white rounded-full text-sm">
+                                    🏗️ Permits
+                                </button>
+                                <button class="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300">
+                                    👷 Contractors
+                                </button>
+                                <button class="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300">
+                                    📋 Suppliers
+                                </button>
+                                <button class="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300">
+                                    📐 Design
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Description (Optional)</label>
+                            <textarea 
+                                rows="3"
+                                placeholder="Add a description or notes about this document..."
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                            ></textarea>
+                        </div>
+
+                        <!-- Tags -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tags (Optional)</label>
+                            <input 
+                                type="text" 
+                                placeholder="Add tags separated by commas..."
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            />
+                            <p class="text-xs text-gray-500 mt-1">Example: foundation, structural, revision-3</p>
+                        </div>
+                    </div>
+
+                    <!-- AI Processing Option -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                        <div class="flex items-start space-x-3">
+                            <input type="checkbox" checked class="mt-1">
+                            <div class="flex-1">
+                                <p class="text-sm font-semibold text-gray-900 mb-1">Enable AI Text Extraction</p>
+                                <p class="text-xs text-gray-600">
+                                    Extract text from PDFs and images so the AI can reference this document in conversations. This helps the AI provide better insights based on document content.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Storage Info -->
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
+                        <p class="text-xs font-semibold text-gray-700 uppercase mb-2">Storage Information</p>
+                        <p class="text-sm text-gray-600">
+                            Documents will be stored securely in AWS S3 and associated with the <strong>Downtown Office Building</strong> project. All data is retained for historical reference.
+                        </p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                        <button class="px-4 py-2 text-gray-600 hover:text-gray-900 text-sm">
+                            Cancel
+                        </button>
+                        <div class="flex items-center space-x-3">
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition">
+                                Save as Draft
+                            </button>
+                            <button class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium">
+                                Upload Documents
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+

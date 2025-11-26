@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emails - Construction Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="p-4 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-900">Emails</h2>
+                <a href="project-detail.html?project=1" class="text-xs text-gray-500 mt-1 hover:text-gray-900 transition">Downtown Office Building</a>
+            </div>
+            <div class="flex-1 overflow-y-auto p-2">
+                <a href="email-compose.html" class="w-full px-4 py-2 mb-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-sm font-medium block text-center">
+                    ✉️ Compose New
+                </a>
+                <div class="space-y-1">
+                    <button class="w-full text-left px-4 py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-medium">
+                        📥 Inbox (24)
+                    </button>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        📤 Sent (12)
+                    </button>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        ⭐ Starred (5)
+                    </button>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        📋 Drafts (2)
+                    </button>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <p class="text-xs font-semibold text-gray-500 uppercase px-4 mb-2">Categories</p>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        🏗️ Permits (8)
+                    </button>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        👷 Contractors (12)
+                    </button>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        📋 Suppliers (4)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Email List -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <a href="dashboard.html" class="text-lg font-semibold text-gray-900 hover:text-blue-600">Construction Assistant</a>
+                        <span class="hidden md:inline text-sm text-gray-500">• <a href="project-detail.html?project=1" class="hover:text-blue-600 transition">Downtown Office Building</a></span>
+                        <input type="text" placeholder="Search emails..." class="ml-4 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-64 text-sm">
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <!-- Project Dropdown -->
+                        <div class="relative" id="projectDropdown">
+                            <button onclick="toggleProjectDropdown()" class="px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-md transition flex items-center space-x-1">
+                                <a href="project-detail.html?project=1" class="hover:text-blue-600" id="currentProjectName">Downtown Office Building</a>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div id="projectDropdownMenu" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+                                <div class="px-4 py-2 border-b border-gray-200">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Active Project</p>
+                                    <a href="project-detail.html?project=1" class="block mt-1 text-sm font-medium text-blue-600 hover:text-blue-700" id="activeProjectLink">Downtown Office Building</a>
+                                </div>
+                                <div class="px-4 py-2 border-b border-gray-200">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Switch Project</p>
+                                    <a href="project-detail.html?project=2" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition">
+                                        <div class="font-medium">Riverside Apartment Complex</div>
+                                        <div class="text-xs text-gray-500 mt-0.5">Last active: 2 days ago</div>
+                                    </a>
+                                    <a href="project-detail.html?project=3" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition">
+                                        <div class="font-medium">Warehouse Renovation</div>
+                                        <div class="text-xs text-gray-500 mt-0.5">Last active: 1 week ago</div>
+                                    </a>
+                                    <a href="project-detail.html?project=4" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition">
+                                        <div class="font-medium">Retail Store Build</div>
+                                        <div class="text-xs text-gray-500 mt-0.5">Last active: 3 weeks ago</div>
+                                    </a>
+                                    <a href="project-detail.html?project=5" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition">
+                                        <div class="font-medium">Residential Development</div>
+                                        <div class="text-xs text-gray-500 mt-0.5">Last active: 1 month ago</div>
+                                    </a>
+                                </div>
+                                <div class="px-4 py-2">
+                                    <a href="dashboard.html" class="block px-3 py-2 text-sm text-blue-600 hover:bg-blue-50 rounded-md transition font-medium">
+                                        + Create New Project
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="new-chat.html?project=1" class="px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-md transition">Chat</a>
+                        <a href="email-list.html?project=1" class="px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-md transition">Emails</a>
+                        <a href="documents-repository.html?project=1" class="px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-md transition">Documents</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Email List -->
+            <div class="flex-1 overflow-y-auto">
+                <!-- Email Item - Unread -->
+                <a href="email-detail.html" class="block bg-blue-50 border-b border-gray-200 px-6 py-4 hover:bg-blue-100 cursor-pointer transition">
+                    <div class="flex items-start space-x-4">
+                        <input type="checkbox" class="mt-2">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-semibold text-gray-900">John Smith</span>
+                                    <span class="text-xs text-gray-500">&lt;john.smith@abcconstruction.com&gt;</span>
+                                    <span class="px-2 py-0.5 bg-blue-600 text-white text-xs rounded-full">🏗️ Permits</span>
+                                </div>
+                                <span class="text-xs text-gray-500">2 hours ago</span>
+                            </div>
+                            <p class="font-medium text-gray-900 mb-1">Re: Electrical Permit Application Status</p>
+                            <p class="text-sm text-gray-600 line-clamp-2">Hi, I wanted to follow up on the electrical permit application we submitted last week. The status shows it's still under review...</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Email Item - Read -->
+                <a href="email-detail.html" class="block bg-white border-b border-gray-200 px-6 py-4 hover:bg-gray-50 cursor-pointer transition">
+                    <div class="flex items-start space-x-4">
+                        <input type="checkbox" class="mt-2">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-medium text-gray-700">Sarah Johnson</span>
+                                    <span class="text-xs text-gray-500">&lt;sarah@suppliers.com&gt;</span>
+                                    <span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">📋 Suppliers</span>
+                                </div>
+                                <span class="text-xs text-gray-500">5 hours ago</span>
+                            </div>
+                            <p class="font-medium text-gray-800 mb-1">Material Delivery Schedule</p>
+                            <p class="text-sm text-gray-600 line-clamp-2">Good morning, I'm confirming the delivery schedule for the materials you ordered. We can deliver on Tuesday, March 28th...</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Email Item - Starred -->
+                <a href="email-detail.html" class="block bg-white border-b border-gray-200 px-6 py-4 hover:bg-gray-50 cursor-pointer transition">
+                    <div class="flex items-start space-x-4">
+                        <input type="checkbox" class="mt-2">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-medium text-gray-700">Mike Davis</span>
+                                    <span class="text-xs text-gray-500">&lt;mike@cityplanning.gov&gt;</span>
+                                    <span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 text-xs rounded-full">⭐ Starred</span>
+                                </div>
+                                <span class="text-xs text-gray-500">Yesterday</span>
+                            </div>
+                            <p class="font-medium text-gray-800 mb-1">Building Code Compliance Review</p>
+                            <p class="text-sm text-gray-600 line-clamp-2">The building code compliance review has been completed. All requirements have been met. Please find the approval document attached...</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Email Item -->
+                <a href="email-detail.html" class="block bg-white border-b border-gray-200 px-6 py-4 hover:bg-gray-50 cursor-pointer transition">
+                    <div class="flex items-start space-x-4">
+                        <input type="checkbox" class="mt-2">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-medium text-gray-700">ABC Construction Team</span>
+                                    <span class="text-xs text-gray-500">&lt;team@abcconstruction.com&gt;</span>
+                                    <span class="px-2 py-0.5 bg-purple-100 text-purple-700 text-xs rounded-full">👷 Contractors</span>
+                                </div>
+                                <span class="text-xs text-gray-500">2 days ago</span>
+                            </div>
+                            <p class="font-medium text-gray-800 mb-1">Weekly Progress Report - Week 12</p>
+                            <p class="text-sm text-gray-600 line-clamp-2">Here's the weekly progress report for week 12. Foundation work is 85% complete, and we're on track for the next phase...</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- More email items... -->
+                <a href="email-detail.html" class="block bg-white border-b border-gray-200 px-6 py-4 hover:bg-gray-50 cursor-pointer transition">
+                    <div class="flex items-start space-x-4">
+                        <input type="checkbox" class="mt-2">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-medium text-gray-700">Lisa Chen</span>
+                                    <span class="text-xs text-gray-500">&lt;lisa@architects.com&gt;</span>
+                                </div>
+                                <span class="text-xs text-gray-500">3 days ago</span>
+                            </div>
+                            <p class="font-medium text-gray-800 mb-1">Updated Floor Plans - Revision 3</p>
+                            <p class="text-sm text-gray-600 line-clamp-2">I've updated the floor plans based on our last meeting. The changes include the revised layout for the third floor...</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Pagination -->
+            <div class="bg-white border-t border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="text-sm text-gray-600">
+                        Showing <span class="font-medium">1</span> to <span class="font-medium">10</span> of <span class="font-medium">24</span> emails
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button class="px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Previous
+                        </button>
+                        <button class="px-3 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700">
+                            1
+                        </button>
+                        <button class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+                            2
+                        </button>
+                        <button class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+                            3
+                        </button>
+                        <span class="px-2 text-gray-500">...</span>
+                        <button class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+                            3
+                        </button>
+                        <button class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+                            Next
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Project data (in real app, this would come from an API)
+        const projects = {
+            '1': { name: 'Downtown Office Building' },
+            '2': { name: 'Riverside Apartment Complex' },
+            '3': { name: 'Warehouse Renovation' },
+            '4': { name: 'Retail Store Build' },
+            '5': { name: 'Residential Development' }
+        };
+
+        // Update project name in dropdown based on current project
+        const urlParams = new URLSearchParams(window.location.search);
+        const projectId = urlParams.get('project') || '1';
+        
+        if (projects[projectId]) {
+            const projectName = projects[projectId].name;
+            const projectLink = `project-detail.html?project=${projectId}`;
+            
+            // Update dropdown button
+            const currentProjectNameEl = document.getElementById('currentProjectName');
+            if (currentProjectNameEl) {
+                currentProjectNameEl.textContent = projectName;
+                currentProjectNameEl.href = projectLink;
+            }
+            
+            // Update active project in dropdown
+            const activeProjectLinkEl = document.getElementById('activeProjectLink');
+            if (activeProjectLinkEl) {
+                activeProjectLinkEl.textContent = projectName;
+                activeProjectLinkEl.href = projectLink;
+            }
+        }
+
+        // Project Dropdown Toggle
+        function toggleProjectDropdown() {
+            const menu = document.getElementById('projectDropdownMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('projectDropdown');
+            const menu = document.getElementById('projectDropdownMenu');
+            if (dropdown && !dropdown.contains(event.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+    </script>
+    <script src="color-scheme-selector.js"></script>
+</body>
+</html>
+
+

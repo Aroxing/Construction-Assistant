@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings - Construction Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="p-4 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-900">Settings</h2>
+            </div>
+            <div class="flex-1 overflow-y-auto p-2">
+                <div class="space-y-1">
+                    <a href="user-settings.html" class="w-full text-left px-4 py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-medium block">
+                        👤 Account
+                    </a>
+                    <a href="user-settings.html#gmail" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm block">
+                        📧 Gmail Integration
+                    </a>
+                    <a href="user-settings.html#notifications" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm block">
+                        🔔 Notifications
+                    </a>
+                    <a href="user-settings.html#security" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm block">
+                        🔒 Security
+                    </a>
+                    <a href="user-settings.html#preferences" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm block">
+                        ⚙️ Preferences
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Content -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+                <h1 class="text-lg font-semibold text-gray-900">Account Settings</h1>
+                <div class="flex items-center space-x-4">
+                    <a href="dashboard.html" class="px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition">🏠 Dashboard</a>
+                    <a href="main-chat.html" class="px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition">💬 Chat</a>
+                    <a href="email-list.html" class="px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition">📧 Emails</a>
+                </div>
+            </header>
+
+            <!-- Settings Form -->
+            <div class="flex-1 overflow-y-auto bg-white">
+                <div class="max-w-3xl mx-auto px-6 py-8">
+                    <!-- Account Information -->
+                    <div id="account" class="mb-8">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-6">Account Information</h2>
+                        
+                        <div class="space-y-6">
+                            <!-- Profile Picture -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Profile Picture</label>
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex items-center justify-center text-white font-bold text-2xl">
+                                        JD
+                                    </div>
+                                    <div>
+                                        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-sm font-medium">
+                                            Upload Photo
+                                        </button>
+                                        <p class="text-xs text-gray-500 mt-1">JPG, PNG or GIF. Max size 2MB</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Full Name -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                <input 
+                                    type="text" 
+                                    value="John Doe"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                />
+                            </div>
+
+                            <!-- Email -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input 
+                                    type="email" 
+                                    value="john.doe@example.com"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                />
+                                <p class="text-xs text-gray-500 mt-1">This is your login email address</p>
+                            </div>
+
+                            <!-- Username -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                                <input 
+                                    type="text" 
+                                    value="johndoe"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gmail Integration -->
+                    <div id="gmail" class="mb-8 pt-8 border-t border-gray-200">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-6">Gmail Integration</h2>
+                        
+                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-1">Gmail Account</h3>
+                                    <p class="text-sm text-gray-600">john.doe@gmail.com</p>
+                                </div>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 text-xs rounded-full font-medium">Connected</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-sm font-medium">
+                                    Reconnect
+                                </button>
+                                <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition text-sm">
+                                    Disconnect
+                                </button>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-4">
+                                Last synced: 15 minutes ago • Next sync: in 5 minutes
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div id="notifications" class="mb-8 pt-8 border-t border-gray-200">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-6">Notifications</h2>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                                <div>
+                                    <h3 class="font-medium text-gray-900 text-sm">Email Notifications</h3>
+                                    <p class="text-xs text-gray-600">Receive email updates about your projects</p>
+                                </div>
+                                <input type="checkbox" checked class="h-4 w-4 text-blue-600">
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                                <div>
+                                    <h3 class="font-medium text-gray-900 text-sm">New Email Alerts</h3>
+                                    <p class="text-xs text-gray-600">Get notified when new emails arrive</p>
+                                </div>
+                                <input type="checkbox" checked class="h-4 w-4 text-blue-600">
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                                <div>
+                                    <h3 class="font-medium text-gray-900 text-sm">Document Upload Notifications</h3>
+                                    <p class="text-xs text-gray-600">Alert when documents are uploaded</p>
+                                </div>
+                                <input type="checkbox" class="h-4 w-4 text-blue-600">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security -->
+                    <div id="security" class="mb-8 pt-8 border-t border-gray-200">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-6">Security</h2>
+                        
+                        <div class="space-y-6">
+                            <!-- Change Password -->
+                            <div>
+                                <h3 class="font-medium text-gray-900 mb-4">Change Password</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Current Password</label>
+                                        <input 
+                                            type="password" 
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">New Password</label>
+                                        <input 
+                                            type="password" 
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Confirm New Password</label>
+                                        <input 
+                                            type="password" 
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                        />
+                                    </div>
+                                    <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-sm font-medium">
+                                        Update Password
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Two-Factor Authentication -->
+                            <div>
+                                <h3 class="font-medium text-gray-900 mb-4">Two-Factor Authentication</h3>
+                                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm text-gray-700">2FA is currently disabled</p>
+                                            <p class="text-xs text-gray-500">Add an extra layer of security to your account</p>
+                                        </div>
+                                        <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition text-sm">
+                                            Enable 2FA
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Active Sessions -->
+                            <div>
+                                <h3 class="font-medium text-gray-900 mb-4">Active Sessions</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">Chrome on Windows</p>
+                                            <p class="text-xs text-gray-500">Current session • Last active: now</p>
+                                        </div>
+                                        <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">Active</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">Safari on Mac</p>
+                                            <p class="text-xs text-gray-500">Last active: 2 hours ago</p>
+                                        </div>
+                                        <button class="text-red-600 hover:text-red-700 text-sm">Revoke</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preferences -->
+                    <div id="preferences" class="mb-8 pt-8 border-t border-gray-200">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-6">Preferences</h2>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Language</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option>English (US)</option>
+                                    <option>English (UK)</option>
+                                    <option>Spanish</option>
+                                    <option>French</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Time Zone</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option>America/New_York (EST)</option>
+                                    <option>America/Chicago (CST)</option>
+                                    <option>America/Denver (MST)</option>
+                                    <option>America/Los_Angeles (PST)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Date Format</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option>MM/DD/YYYY</option>
+                                    <option>DD/MM/YYYY</option>
+                                    <option>YYYY-MM-DD</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center justify-end space-x-3 pt-4 border-t border-gray-200">
+                        <button class="px-4 py-2 text-gray-600 hover:text-gray-900 text-sm">
+                            Cancel
+                        </button>
+                        <button class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium">
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - Construction Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="p-4 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-900">Documents</h2>
+                <a href="project-detail.html?project=1" class="text-xs text-gray-500 mt-1 hover:text-gray-900 transition">Downtown Office Building</a>
+            </div>
+            <div class="flex-1 overflow-y-auto p-2">
+                <a href="document-upload.html" class="w-full px-4 py-2 mb-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-sm font-medium block text-center">
+                    📤 Upload Document
+                </a>
+                <div class="space-y-1">
+                    <button class="w-full text-left px-4 py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-medium">
+                        📁 All Documents (12)
+                    </button>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        📋 Specifications (4)
+                    </button>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        🏗️ Drawings (3)
+                    </button>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        📄 PDFs (2)
+                    </button>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        📊 Spreadsheets (2)
+                    </button>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        🖼️ Images (1)
+                    </button>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <p class="text-xs font-semibold text-gray-500 uppercase px-4 mb-2">Recent</p>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        📄 Last 7 days (3)
+                    </button>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        📄 Last 30 days (8)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Document Area -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <a href="dashboard.html" class="text-lg font-semibold text-gray-900 hover:text-blue-600">Construction Assistant</a>
+                        <span class="hidden md:inline text-sm text-gray-500">• <a href="project-detail.html?project=1" class="hover:text-blue-600 transition">Downtown Office Building</a></span>
+                        <input type="text" placeholder="Search documents..." class="ml-4 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-64 text-sm">
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <!-- Project Dropdown -->
+                        <div class="relative" id="projectDropdown">
+                            <button onclick="toggleProjectDropdown()" class="px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-md transition flex items-center space-x-1">
+                                <a href="project-detail.html?project=1" class="hover:text-blue-600" id="currentProjectName">Downtown Office Building</a>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div id="projectDropdownMenu" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+                                <div class="px-4 py-2 border-b border-gray-200">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Active Project</p>
+                                    <a href="project-detail.html?project=1" class="block mt-1 text-sm font-medium text-blue-600 hover:text-blue-700" id="activeProjectLink">Downtown Office Building</a>
+                                </div>
+                                <div class="px-4 py-2 border-b border-gray-200">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Switch Project</p>
+                                    <a href="project-detail.html?project=2" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition">
+                                        <div class="font-medium">Riverside Apartment Complex</div>
+                                        <div class="text-xs text-gray-500 mt-0.5">Last active: 2 days ago</div>
+                                    </a>
+                                    <a href="project-detail.html?project=3" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition">
+                                        <div class="font-medium">Warehouse Renovation</div>
+                                        <div class="text-xs text-gray-500 mt-0.5">Last active: 1 week ago</div>
+                                    </a>
+                                    <a href="project-detail.html?project=4" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition">
+                                        <div class="font-medium">Retail Store Build</div>
+                                        <div class="text-xs text-gray-500 mt-0.5">Last active: 3 weeks ago</div>
+                                    </a>
+                                    <a href="project-detail.html?project=5" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition">
+                                        <div class="font-medium">Residential Development</div>
+                                        <div class="text-xs text-gray-500 mt-0.5">Last active: 1 month ago</div>
+                                    </a>
+                                </div>
+                                <div class="px-4 py-2">
+                                    <a href="dashboard.html" class="block px-3 py-2 text-sm text-blue-600 hover:bg-blue-50 rounded-md transition font-medium">
+                                        + Create New Project
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="new-chat.html?project=1" class="px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-md transition">Chat</a>
+                        <a href="email-list.html?project=1" class="px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-md transition">Emails</a>
+                        <a href="documents-repository.html?project=1" class="px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-md transition">Documents</a>
+                        <div class="ml-2 pl-2 border-l border-gray-200 flex items-center space-x-1">
+                            <button id="gridViewBtn" class="px-3 py-1.5 bg-gray-100 text-gray-700 rounded-md transition text-sm" title="Grid View" onclick="switchView('grid')">
+                                ⊞ Grid
+                            </button>
+                            <button id="listViewBtn" class="px-3 py-1.5 text-gray-600 hover:bg-gray-100 rounded-md transition text-sm" title="List View" onclick="switchView('list')">
+                                ☰ List
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Documents Grid View -->
+            <div id="gridView" class="flex-1 overflow-y-auto p-6">
+                <div class="grid grid-cols-4 gap-4">
+                    <!-- Document Card - PDF -->
+                    <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-lg transition cursor-pointer">
+                        <div class="flex items-center justify-center h-32 bg-red-50 rounded-lg mb-3">
+                            <span class="text-4xl">📄</span>
+                        </div>
+                        <h3 class="font-medium text-gray-900 text-sm mb-1 truncate">electrical-permit-application.pdf</h3>
+                        <p class="text-xs text-gray-500 mb-2">2.4 MB • PDF</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Mar 15, 2024</span>
+                            <div class="flex space-x-1">
+                                <button class="p-1 hover:bg-gray-100 rounded" title="View">👁️</button>
+                                <button class="p-1 hover:bg-gray-100 rounded" title="Download">⬇️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Document Card - Drawing -->
+                    <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-lg transition cursor-pointer">
+                        <div class="flex items-center justify-center h-32 bg-blue-50 rounded-lg mb-3">
+                            <span class="text-4xl">🏗️</span>
+                        </div>
+                        <h3 class="font-medium text-gray-900 text-sm mb-1 truncate">floor-plan-level-3.dwg</h3>
+                        <p class="text-xs text-gray-500 mb-2">5.1 MB • Drawing</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Mar 20, 2024</span>
+                            <div class="flex space-x-1">
+                                <button class="p-1 hover:bg-gray-100 rounded" title="View">👁️</button>
+                                <button class="p-1 hover:bg-gray-100 rounded" title="Download">⬇️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Document Card - Specification -->
+                    <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-lg transition cursor-pointer">
+                        <div class="flex items-center justify-center h-32 bg-green-50 rounded-lg mb-3">
+                            <span class="text-4xl">📋</span>
+                        </div>
+                        <h3 class="font-medium text-gray-900 text-sm mb-1 truncate">foundation-specifications.pdf</h3>
+                        <p class="text-xs text-gray-500 mb-2">3.8 MB • PDF</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Mar 18, 2024</span>
+                            <div class="flex space-x-1">
+                                <button class="p-1 hover:bg-gray-100 rounded" title="View">👁️</button>
+                                <button class="p-1 hover:bg-gray-100 rounded" title="Download">⬇️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Document Card - Spreadsheet -->
+                    <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-lg transition cursor-pointer">
+                        <div class="flex items-center justify-center h-32 bg-yellow-50 rounded-lg mb-3">
+                            <span class="text-4xl">📊</span>
+                        </div>
+                        <h3 class="font-medium text-gray-900 text-sm mb-1 truncate">material-costs.xlsx</h3>
+                        <p class="text-xs text-gray-500 mb-2">1.2 MB • Spreadsheet</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Mar 22, 2024</span>
+                            <div class="flex space-x-1">
+                                <button class="p-1 hover:bg-gray-100 rounded" title="View">👁️</button>
+                                <button class="p-1 hover:bg-gray-100 rounded" title="Download">⬇️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Document Card - Image -->
+                    <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-lg transition cursor-pointer">
+                        <div class="flex items-center justify-center h-32 bg-purple-50 rounded-lg mb-3">
+                            <span class="text-4xl">🖼️</span>
+                        </div>
+                        <h3 class="font-medium text-gray-900 text-sm mb-1 truncate">site-photo-progress.jpg</h3>
+                        <p class="text-xs text-gray-500 mb-2">4.5 MB • Image</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Mar 24, 2024</span>
+                            <div class="flex space-x-1">
+                                <button class="p-1 hover:bg-gray-100 rounded" title="View">👁️</button>
+                                <button class="p-1 hover:bg-gray-100 rounded" title="Download">⬇️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Document Card - PDF -->
+                    <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-lg transition cursor-pointer">
+                        <div class="flex items-center justify-center h-32 bg-red-50 rounded-lg mb-3">
+                            <span class="text-4xl">📄</span>
+                        </div>
+                        <h3 class="font-medium text-gray-900 text-sm mb-1 truncate">building-code-compliance.pdf</h3>
+                        <p class="text-xs text-gray-500 mb-2">1.9 MB • PDF</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Mar 10, 2024</span>
+                            <div class="flex space-x-1">
+                                <button class="p-1 hover:bg-gray-100 rounded" title="View">👁️</button>
+                                <button class="p-1 hover:bg-gray-100 rounded" title="Download">⬇️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More document cards... -->
+                    <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-lg transition cursor-pointer">
+                        <div class="flex items-center justify-center h-32 bg-blue-50 rounded-lg mb-3">
+                            <span class="text-4xl">🏗️</span>
+                        </div>
+                        <h3 class="font-medium text-gray-900 text-sm mb-1 truncate">structural-drawings-rev2.dwg</h3>
+                        <p class="text-xs text-gray-500 mb-2">8.2 MB • Drawing</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Mar 12, 2024</span>
+                            <div class="flex space-x-1">
+                                <button class="p-1 hover:bg-gray-100 rounded" title="View">👁️</button>
+                                <button class="p-1 hover:bg-gray-100 rounded" title="Download">⬇️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-lg transition cursor-pointer">
+                        <div class="flex items-center justify-center h-32 bg-green-50 rounded-lg mb-3">
+                            <span class="text-4xl">📋</span>
+                        </div>
+                        <h3 class="font-medium text-gray-900 text-sm mb-1 truncate">electrical-specifications.pdf</h3>
+                        <p class="text-xs text-gray-500 mb-2">2.7 MB • PDF</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Mar 8, 2024</span>
+                            <div class="flex space-x-1">
+                                <button class="p-1 hover:bg-gray-100 rounded" title="View">👁️</button>
+                                <button class="p-1 hover:bg-gray-100 rounded" title="Download">⬇️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination for Grid View -->
+                <div class="bg-white border-t border-gray-200 px-6 py-4 mt-6">
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-600">
+                            Showing <span class="font-medium">1</span> to <span class="font-medium">8</span> of <span class="font-medium">12</span> documents
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                Previous
+                            </button>
+                            <button class="px-3 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700">
+                                1
+                            </button>
+                            <button class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+                                2
+                            </button>
+                            <button class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents List View -->
+            <div id="listView" class="flex-1 overflow-y-auto hidden">
+                <div class="px-6 py-4">
+                    <!-- List Header -->
+                    <div class="bg-gray-50 border-b border-gray-200 px-6 py-3 mb-2">
+                        <div class="grid grid-cols-12 gap-4 text-xs font-semibold text-gray-600 uppercase tracking-wide">
+                            <div class="col-span-1"></div>
+                            <div class="col-span-5">Name</div>
+                            <div class="col-span-2">Type</div>
+                            <div class="col-span-2">Size</div>
+                            <div class="col-span-2">Date</div>
+                        </div>
+                    </div>
+
+                    <!-- List Items -->
+                    <div class="space-y-1">
+                        <!-- Document Item -->
+                        <div class="bg-white border border-gray-200 rounded-lg px-6 py-4 hover:bg-gray-50 transition cursor-pointer">
+                            <div class="grid grid-cols-12 gap-4 items-center">
+                                <div class="col-span-1">
+                                    <div class="w-10 h-10 bg-red-100 rounded flex items-center justify-center">
+                                        <span class="text-lg">📄</span>
+                                    </div>
+                                </div>
+                                <div class="col-span-5">
+                                    <h3 class="font-medium text-gray-900 text-sm">electrical-permit-application.pdf</h3>
+                                    <p class="text-xs text-gray-500 mt-0.5">Downtown Office Building</p>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">PDF</span>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">2.4 MB</span>
+                                </div>
+                                <div class="col-span-2 flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Mar 15, 2024</span>
+                                    <div class="flex space-x-2">
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="View">👁️</button>
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="Download">⬇️</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Document Item -->
+                        <div class="bg-white border border-gray-200 rounded-lg px-6 py-4 hover:bg-gray-50 transition cursor-pointer">
+                            <div class="grid grid-cols-12 gap-4 items-center">
+                                <div class="col-span-1">
+                                    <div class="w-10 h-10 bg-blue-100 rounded flex items-center justify-center">
+                                        <span class="text-lg">🏗️</span>
+                                    </div>
+                                </div>
+                                <div class="col-span-5">
+                                    <h3 class="font-medium text-gray-900 text-sm">floor-plan-level-3.dwg</h3>
+                                    <p class="text-xs text-gray-500 mt-0.5">Downtown Office Building</p>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">Drawing</span>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">5.1 MB</span>
+                                </div>
+                                <div class="col-span-2 flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Mar 20, 2024</span>
+                                    <div class="flex space-x-2">
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="View">👁️</button>
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="Download">⬇️</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Document Item -->
+                        <div class="bg-white border border-gray-200 rounded-lg px-6 py-4 hover:bg-gray-50 transition cursor-pointer">
+                            <div class="grid grid-cols-12 gap-4 items-center">
+                                <div class="col-span-1">
+                                    <div class="w-10 h-10 bg-green-100 rounded flex items-center justify-center">
+                                        <span class="text-lg">📋</span>
+                                    </div>
+                                </div>
+                                <div class="col-span-5">
+                                    <h3 class="font-medium text-gray-900 text-sm">foundation-specifications.pdf</h3>
+                                    <p class="text-xs text-gray-500 mt-0.5">Downtown Office Building</p>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">PDF</span>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">3.8 MB</span>
+                                </div>
+                                <div class="col-span-2 flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Mar 18, 2024</span>
+                                    <div class="flex space-x-2">
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="View">👁️</button>
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="Download">⬇️</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Document Item -->
+                        <div class="bg-white border border-gray-200 rounded-lg px-6 py-4 hover:bg-gray-50 transition cursor-pointer">
+                            <div class="grid grid-cols-12 gap-4 items-center">
+                                <div class="col-span-1">
+                                    <div class="w-10 h-10 bg-yellow-100 rounded flex items-center justify-center">
+                                        <span class="text-lg">📊</span>
+                                    </div>
+                                </div>
+                                <div class="col-span-5">
+                                    <h3 class="font-medium text-gray-900 text-sm">material-costs.xlsx</h3>
+                                    <p class="text-xs text-gray-500 mt-0.5">Downtown Office Building</p>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">Spreadsheet</span>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">1.2 MB</span>
+                                </div>
+                                <div class="col-span-2 flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Mar 22, 2024</span>
+                                    <div class="flex space-x-2">
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="View">👁️</button>
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="Download">⬇️</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Document Item -->
+                        <div class="bg-white border border-gray-200 rounded-lg px-6 py-4 hover:bg-gray-50 transition cursor-pointer">
+                            <div class="grid grid-cols-12 gap-4 items-center">
+                                <div class="col-span-1">
+                                    <div class="w-10 h-10 bg-purple-100 rounded flex items-center justify-center">
+                                        <span class="text-lg">🖼️</span>
+                                    </div>
+                                </div>
+                                <div class="col-span-5">
+                                    <h3 class="font-medium text-gray-900 text-sm">site-photo-progress.jpg</h3>
+                                    <p class="text-xs text-gray-500 mt-0.5">Downtown Office Building</p>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">Image</span>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">4.5 MB</span>
+                                </div>
+                                <div class="col-span-2 flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Mar 24, 2024</span>
+                                    <div class="flex space-x-2">
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="View">👁️</button>
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="Download">⬇️</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Document Item -->
+                        <div class="bg-white border border-gray-200 rounded-lg px-6 py-4 hover:bg-gray-50 transition cursor-pointer">
+                            <div class="grid grid-cols-12 gap-4 items-center">
+                                <div class="col-span-1">
+                                    <div class="w-10 h-10 bg-red-100 rounded flex items-center justify-center">
+                                        <span class="text-lg">📄</span>
+                                    </div>
+                                </div>
+                                <div class="col-span-5">
+                                    <h3 class="font-medium text-gray-900 text-sm">building-code-compliance.pdf</h3>
+                                    <p class="text-xs text-gray-500 mt-0.5">Downtown Office Building</p>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">PDF</span>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">1.9 MB</span>
+                                </div>
+                                <div class="col-span-2 flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Mar 10, 2024</span>
+                                    <div class="flex space-x-2">
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="View">👁️</button>
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="Download">⬇️</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Document Item -->
+                        <div class="bg-white border border-gray-200 rounded-lg px-6 py-4 hover:bg-gray-50 transition cursor-pointer">
+                            <div class="grid grid-cols-12 gap-4 items-center">
+                                <div class="col-span-1">
+                                    <div class="w-10 h-10 bg-blue-100 rounded flex items-center justify-center">
+                                        <span class="text-lg">🏗️</span>
+                                    </div>
+                                </div>
+                                <div class="col-span-5">
+                                    <h3 class="font-medium text-gray-900 text-sm">structural-drawings-rev2.dwg</h3>
+                                    <p class="text-xs text-gray-500 mt-0.5">Downtown Office Building</p>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">Drawing</span>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">8.2 MB</span>
+                                </div>
+                                <div class="col-span-2 flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Mar 12, 2024</span>
+                                    <div class="flex space-x-2">
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="View">👁️</button>
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="Download">⬇️</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Document Item -->
+                        <div class="bg-white border border-gray-200 rounded-lg px-6 py-4 hover:bg-gray-50 transition cursor-pointer">
+                            <div class="grid grid-cols-12 gap-4 items-center">
+                                <div class="col-span-1">
+                                    <div class="w-10 h-10 bg-green-100 rounded flex items-center justify-center">
+                                        <span class="text-lg">📋</span>
+                                    </div>
+                                </div>
+                                <div class="col-span-5">
+                                    <h3 class="font-medium text-gray-900 text-sm">electrical-specifications.pdf</h3>
+                                    <p class="text-xs text-gray-500 mt-0.5">Downtown Office Building</p>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">PDF</span>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-sm text-gray-600">2.7 MB</span>
+                                </div>
+                                <div class="col-span-2 flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Mar 8, 2024</span>
+                                    <div class="flex space-x-2">
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="View">👁️</button>
+                                        <button class="p-1.5 hover:bg-gray-200 rounded transition" title="Download">⬇️</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination for List View -->
+                <div class="bg-white border-t border-gray-200 px-6 py-4">
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-600">
+                            Showing <span class="font-medium">1</span> to <span class="font-medium">8</span> of <span class="font-medium">12</span> documents
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                Previous
+                            </button>
+                            <button class="px-3 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700">
+                                1
+                            </button>
+                            <button class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+                                2
+                            </button>
+                            <button class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchView(view) {
+            const gridView = document.getElementById('gridView');
+            const listView = document.getElementById('listView');
+            const gridBtn = document.getElementById('gridViewBtn');
+            const listBtn = document.getElementById('listViewBtn');
+
+            if (view === 'grid') {
+                gridView.classList.remove('hidden');
+                listView.classList.add('hidden');
+                gridBtn.classList.add('bg-gray-100', 'text-gray-700');
+                gridBtn.classList.remove('text-gray-600');
+                listBtn.classList.remove('bg-gray-100', 'text-gray-700');
+                listBtn.classList.add('text-gray-600');
+            } else {
+                gridView.classList.add('hidden');
+                listView.classList.remove('hidden');
+                listBtn.classList.add('bg-gray-100', 'text-gray-700');
+                listBtn.classList.remove('text-gray-600');
+                gridBtn.classList.remove('bg-gray-100', 'text-gray-700');
+                gridBtn.classList.add('text-gray-600');
+            }
+        }
+    </script>
+    <script>
+        // Project data (in real app, this would come from an API)
+        const projects = {
+            '1': { name: 'Downtown Office Building' },
+            '2': { name: 'Riverside Apartment Complex' },
+            '3': { name: 'Warehouse Renovation' },
+            '4': { name: 'Retail Store Build' },
+            '5': { name: 'Residential Development' }
+        };
+
+        // Update project name in dropdown based on current project
+        const urlParams = new URLSearchParams(window.location.search);
+        const projectId = urlParams.get('project') || '1';
+        
+        if (projects[projectId]) {
+            const projectName = projects[projectId].name;
+            const projectLink = `project-detail.html?project=${projectId}`;
+            
+            // Update dropdown button
+            const currentProjectNameEl = document.getElementById('currentProjectName');
+            if (currentProjectNameEl) {
+                currentProjectNameEl.textContent = projectName;
+                currentProjectNameEl.href = projectLink;
+            }
+            
+            // Update active project in dropdown
+            const activeProjectLinkEl = document.getElementById('activeProjectLink');
+            if (activeProjectLinkEl) {
+                activeProjectLinkEl.textContent = projectName;
+                activeProjectLinkEl.href = projectLink;
+            }
+        }
+
+        // Project Dropdown Toggle
+        function toggleProjectDropdown() {
+            const menu = document.getElementById('projectDropdownMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('projectDropdown');
+            const menu = document.getElementById('projectDropdownMenu');
+            if (dropdown && !dropdown.contains(event.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+    </script>
+    <script src="color-scheme-selector.js"></script>
+</body>
+</html>
+
+

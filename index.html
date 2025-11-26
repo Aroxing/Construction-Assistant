@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Templates Index - Construction Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <div class="min-h-screen py-12 px-6">
+        <div class="max-w-6xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-900 mb-4">Construction Assistant</h1>
+                <p class="text-lg text-gray-600">HTML Template Prototypes</p>
+                <p class="text-sm text-gray-500 mt-2">All templates use Tailwind CSS for styling</p>
+            </div>
+
+            <!-- Authentication Section -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-semibold text-gray-900 mb-6">Authentication</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Sign In -->
+                    <a href="sign-in.html" class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition cursor-pointer">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <span class="text-2xl">🔐</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900">Sign In</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">User authentication with email/password and Gmail OAuth.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-full">Auth</span>
+                        </div>
+                    </a>
+
+                    <!-- Sign Up -->
+                    <a href="sign-up.html" class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition cursor-pointer">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <span class="text-2xl">📝</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900">Sign Up</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">New user registration with password validation.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-green-50 text-green-700 text-xs rounded-full">Auth</span>
+                        </div>
+                    </a>
+
+                    <!-- Forgot Password -->
+                    <a href="forgot-password.html" class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition cursor-pointer">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <span class="text-2xl">🔑</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900">Forgot Password</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Password recovery with email reset link.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-yellow-50 text-yellow-700 text-xs rounded-full">Auth</span>
+                        </div>
+                    </a>
+
+                    <!-- Reset Password -->
+                    <a href="reset-password.html" class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition cursor-pointer">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <span class="text-2xl">🔄</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900">Reset Password</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Create new password with strength validation.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-purple-50 text-purple-700 text-xs rounded-full">Auth</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Application Templates Section -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-semibold text-gray-900 mb-6">Application Templates</h2>
+            </div>
+
+            <!-- Templates Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Main Chat Interface -->
+                <a href="main-chat.html" class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition cursor-pointer">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">💬</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">Main Chat Interface</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">ChatGPT-style interface for AI conversations with project context awareness.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-full">Core Feature</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Chat Interface</span>
+                    </div>
+                </a>
+
+                <!-- Email List -->
+                <a href="email-list.html" class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition cursor-pointer">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">📧</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">Email List View</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Inbox view with categorized emails, search, and filtering capabilities.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-green-50 text-green-700 text-xs rounded-full">Email Feature</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">List View</span>
+                    </div>
+                </a>
+
+                <!-- Email Detail -->
+                <a href="email-detail.html" class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition cursor-pointer">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">📨</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">Email Detail View</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Full email view with AI context, attachments, and reply functionality.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-green-50 text-green-700 text-xs rounded-full">Email Feature</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Detail View</span>
+                    </div>
+                </a>
+
+                <!-- Email Compose -->
+                <a href="email-compose.html" class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition cursor-pointer">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">✉️</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">Email Compose</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Compose new emails with AI suggestions, contact directory, and rich text editor.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-green-50 text-green-700 text-xs rounded-full">Email Feature</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Compose</span>
+                    </div>
+                </a>
+
+                <!-- Documents Repository -->
+                <a href="documents-repository.html" class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition cursor-pointer">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">📚</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">Documents Repository</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Grid/list view of all project documents with filtering and search.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-yellow-50 text-yellow-700 text-xs rounded-full">Document Feature</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Repository</span>
+                    </div>
+                </a>
+
+                <!-- Document Upload -->
+                <a href="document-upload.html" class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition cursor-pointer">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">📤</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">Document Upload</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Upload interface with drag-and-drop, metadata, and AI text extraction options.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-yellow-50 text-yellow-700 text-xs rounded-full">Document Feature</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Upload</span>
+                    </div>
+                </a>
+
+                <!-- Project Settings -->
+                <a href="project-settings.html" class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition cursor-pointer">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">⚙️</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">Project Settings</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Project configuration, statistics, data management, and settings.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-gray-50 text-gray-700 text-xs rounded-full">Settings</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Configuration</span>
+                    </div>
+                </a>
+
+                <!-- Dashboard -->
+                <a href="dashboard.html" class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition cursor-pointer">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">🏠</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">Dashboard</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Main landing page with project overview, stats, and quick actions.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-indigo-50 text-indigo-700 text-xs rounded-full">Core Feature</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Dashboard</span>
+                    </div>
+                </a>
+
+                <!-- User Settings -->
+                <a href="user-settings.html" class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition cursor-pointer">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">👤</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">User Settings</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Account settings, Gmail integration, security, and preferences.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-teal-50 text-teal-700 text-xs rounded-full">Settings</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Account</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Features Summary -->
+            <div class="mt-12 bg-white border border-gray-200 rounded-lg p-8">
+                <h2 class="text-2xl font-semibold text-gray-900 mb-6">Template Features</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-3">Core Features</h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✅ ChatGPT-style chat interface</li>
+                            <li>✅ Multi-project sidebar navigation</li>
+                            <li>✅ Project isolation and context management</li>
+                            <li>✅ Modern, clean UI design</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-3">Email Features</h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✅ Gmail OAuth integration UI</li>
+                            <li>✅ Email categorization by project</li>
+                            <li>✅ Email viewing and composition</li>
+                            <li>✅ Contact directory integration</li>
+                            <li>✅ AI-powered email suggestions</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-3">Document Features</h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✅ Document repository with filtering</li>
+                            <li>✅ Drag-and-drop upload interface</li>
+                            <li>✅ Multiple file type support</li>
+                            <li>✅ AI text extraction options</li>
+                            <li>✅ S3 storage integration UI</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-3">AI Features</h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✅ Project-specific context awareness</li>
+                            <li>✅ Email and document referencing</li>
+                            <li>✅ AI suggestions and insights</li>
+                            <li>✅ Context validation UI</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-3">Authentication</h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✅ Email/password authentication</li>
+                            <li>✅ Gmail OAuth integration</li>
+                            <li>✅ Password reset flow</li>
+                            <li>✅ Secure session management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
+                <h3 class="font-semibold text-gray-900 mb-3">Tech Stack</h3>
+                <p class="text-sm text-gray-700 mb-2">All templates are built with:</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full">HTML5</span>
+                    <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full">Tailwind CSS</span>
+                    <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full">Responsive Design</span>
+                    <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full">Modern UI/UX</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="color-scheme-selector.js"></script>
+</body>
+</html>
+

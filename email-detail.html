@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email - Construction Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="p-4 border-b border-gray-200">
+                <a href="email-list.html" class="text-sm text-gray-600 hover:text-gray-900 mb-2 block">← Back to Inbox</a>
+                <h2 class="text-lg font-semibold text-gray-900">Emails</h2>
+                <a href="project-detail.html?project=1" class="text-xs text-gray-500 mt-1 hover:text-gray-900 transition">Downtown Office Building</a>
+            </div>
+            <div class="flex-1 overflow-y-auto p-2">
+                <button class="w-full px-4 py-2 mb-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-sm font-medium">
+                    ✉️ Compose New
+                </button>
+                <div class="space-y-1">
+                    <button class="w-full text-left px-4 py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-medium">
+                        📥 Inbox (24)
+                    </button>
+                    <button class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg text-sm">
+                        📤 Sent (12)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email Detail View -->
+        <div class="flex-1 flex flex-col">
+            <!-- Email Header Actions -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <a href="dashboard.html" class="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition">🏠 Dashboard</a>
+                    <a href="main-chat.html" class="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition">💬 Chat</a>
+                    <button class="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition">
+                        ⬅️ Previous
+                    </button>
+                    <button class="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition">
+                        ➡️ Next
+                    </button>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button class="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition">
+                        ⭐ Star
+                    </button>
+                    <button class="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition">
+                        🗑️ Delete
+                    </button>
+                    <button class="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition">
+                        📋 Archive
+                    </button>
+                    <button class="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition">
+                        ⋮ More
+                    </button>
+                </div>
+            </header>
+
+            <!-- Email Content -->
+            <div class="flex-1 overflow-y-auto bg-white">
+                <div class="max-w-4xl mx-auto px-6 py-8">
+                    <!-- Email Header -->
+                    <div class="border-b border-gray-200 pb-6 mb-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <h1 class="text-2xl font-semibold text-gray-900">Re: Electrical Permit Application Status</h1>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs rounded-full font-medium">🏗️ Permits</span>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm font-medium text-gray-900">From:</span>
+                                <span class="text-sm text-gray-700">John Smith</span>
+                                <span class="text-sm text-gray-500">&lt;john.smith@abcconstruction.com&gt;</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm font-medium text-gray-900">To:</span>
+                                <span class="text-sm text-gray-700">You</span>
+                                <span class="text-sm text-gray-500">&lt;your.email@example.com&gt;</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm font-medium text-gray-900">Date:</span>
+                                <span class="text-sm text-gray-700">March 25, 2024 at 2:30 PM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Body -->
+                    <div class="prose max-w-none mb-6">
+                        <div class="text-gray-800 leading-relaxed">
+                            <p class="mb-4">Hi,</p>
+                            <p class="mb-4">
+                                I wanted to follow up on the electrical permit application we submitted last week. The status shows it's still under review by the city planning department.
+                            </p>
+                            <p class="mb-4">
+                                According to our timeline, we expected approval by April 2nd, but I wanted to check if there are any additional documents or information needed to expedite the process. I've attached the original application for your reference.
+                            </p>
+                            <p class="mb-4">
+                                Please let me know if you need any clarification or if there's anything else I can provide.
+                            </p>
+                            <p class="mb-4">Best regards,<br>John Smith<br>ABC Construction</p>
+                        </div>
+                    </div>
+
+                    <!-- Attachments -->
+                    <div class="border-t border-gray-200 pt-6 mb-6">
+                        <h3 class="text-sm font-semibold text-gray-900 mb-3">Attachments (1)</h3>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <div class="w-10 h-10 bg-red-100 rounded flex items-center justify-center">
+                                <span class="text-red-600 font-bold">PDF</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">electrical-permit-application.pdf</p>
+                                <p class="text-xs text-gray-500">2.4 MB</p>
+                            </div>
+                            <button class="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition">
+                                Download
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI Context Section -->
+                    <div class="border-t border-gray-200 pt-6 mb-6">
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xs">
+                                    AI
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-semibold text-gray-900 mb-2">AI Context</p>
+                                    <p class="text-sm text-gray-700 mb-3">
+                                        This email is related to the electrical permit process. I found 3 related emails and 2 documents in this project that discuss permit applications.
+                                    </p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button class="px-3 py-1 bg-white border border-blue-300 text-blue-700 text-xs rounded-full hover:bg-blue-100 transition">
+                                            View Related Emails
+                                        </button>
+                                        <button class="px-3 py-1 bg-white border border-blue-300 text-blue-700 text-xs rounded-full hover:bg-blue-100 transition">
+                                            View Related Documents
+                                        </button>
+                                        <button class="px-3 py-1 bg-white border border-blue-300 text-blue-700 text-xs rounded-full hover:bg-blue-100 transition">
+                                            Draft Response
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reply Section -->
+                    <div class="border-t border-gray-200 pt-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium">
+                                Reply
+                            </button>
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium">
+                                Reply All
+                            </button>
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium">
+                                Forward
+                            </button>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                            <textarea 
+                                rows="6"
+                                placeholder="Type your reply..."
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                            ></textarea>
+                            <div class="flex items-center justify-between mt-3">
+                                <button class="px-3 py-2 text-gray-600 hover:text-gray-900 text-sm">
+                                    📎 Attach
+                                </button>
+                                <div class="flex items-center space-x-2">
+                                    <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition">
+                                        Save Draft
+                                    </button>
+                                    <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                                        Send
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+

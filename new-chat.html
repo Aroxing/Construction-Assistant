@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Chat - Construction Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100">
+    <!-- Hover trigger for sidebar -->
+    <div class="hover-sidebar-trigger" id="sidebarTrigger"></div>
+
+    <!-- Main Container -->
+    <div class="flex h-screen overflow-hidden">
+        <!-- Left Sidebar - Chat List -->
+        <div class="w-64 bg-gray-900 text-white flex flex-col border-r border-gray-800" id="chatSidebar">
+            <!-- Sidebar Header -->
+            <div class="p-3 border-b border-gray-800">
+                <button class="w-full px-3 py-2.5 bg-white/10 hover:bg-white/20 rounded-lg transition flex items-center space-x-2 text-sm font-medium">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    <span>New Chat</span>
+                </button>
+            </div>
+
+            <!-- Chat List -->
+            <div class="flex-1 overflow-y-auto p-2">
+                <div class="space-y-1">
+                    <!-- Previous Chats -->
+                    <a href="main-chat.html?project=1&chat=1" class="block px-3 py-2.5 rounded-lg cursor-pointer hover:bg-white/10 transition group">
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm text-gray-300 truncate">Electrical Permits Status</p>
+                                <p class="text-xs text-gray-500 mt-0.5 truncate">2 hours ago</p>
+                            </div>
+                            <button onclick="event.preventDefault(); event.stopPropagation();" class="opacity-0 group-hover:opacity-100 p-1 hover:bg-white/20 rounded transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </a>
+
+                    <a href="main-chat.html?project=1&chat=2" class="block px-3 py-2.5 rounded-lg cursor-pointer hover:bg-white/10 transition group">
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm text-gray-300 truncate">Foundation Work Update</p>
+                                <p class="text-xs text-gray-500 mt-0.5 truncate">1 day ago</p>
+                            </div>
+                            <button onclick="event.preventDefault(); event.stopPropagation();" class="opacity-0 group-hover:opacity-100 p-1 hover:bg-white/20 rounded transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </a>
+
+                    <a href="main-chat.html?project=1&chat=3" class="block px-3 py-2.5 rounded-lg cursor-pointer hover:bg-white/10 transition group">
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm text-gray-300 truncate">Material Delivery Schedule</p>
+                                <p class="text-xs text-gray-500 mt-0.5 truncate">2 days ago</p>
+                            </div>
+                            <button onclick="event.preventDefault(); event.stopPropagation();" class="opacity-0 group-hover:opacity-100 p-1 hover:bg-white/20 rounded transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="p-3 border-t border-gray-800">
+                <div class="flex items-center space-x-3 mb-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-xs font-semibold">
+                        JD
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium truncate">John Doe</p>
+                        <a href="project-detail.html?project=1" class="text-xs text-gray-400 truncate hover:text-gray-300 transition">Downtown Office Building</a>
+                    </div>
+                </div>
+                <a href="project-detail.html?project=1" class="block w-full px-3 py-2 text-sm text-gray-300 hover:bg-white/10 rounded-lg transition">
+                    ← Back to Project
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <a href="dashboard.html" class="text-lg font-semibold text-gray-900 hover:text-blue-600">Construction Assistant</a>
+                        <span class="hidden md:inline text-sm text-gray-500">• <a href="project-detail.html?project=1" class="hover:text-blue-600 transition">Downtown Office Building</a></span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <!-- Project Dropdown -->
+                        <div class="relative" id="projectDropdown">
+                            <button onclick="toggleProjectDropdown()" class="px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-md transition flex items-center space-x-1">
+                                <a href="project-detail.html?project=1" class="hover:text-blue-600" id="currentProjectName">Downtown Office Building</a>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div id="projectDropdownMenu" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+                                <div class="px-4 py-2 border-b border-gray-200">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Active Project</p>
+                                    <a href="project-detail.html?project=1" class="block mt-1 text-sm font-medium text-blue-600 hover:text-blue-700" id="activeProjectLink">Downtown Office Building</a>
+                                </div>
+                                <div class="px-4 py-2 border-b border-gray-200">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Switch Project</p>
+                                    <a href="project-detail.html?project=2" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition">
+                                        <div class="font-medium">Riverside Apartment Complex</div>
+                                        <div class="text-xs text-gray-500 mt-0.5">Last active: 2 days ago</div>
+                                    </a>
+                                    <a href="project-detail.html?project=3" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition">
+                                        <div class="font-medium">Warehouse Renovation</div>
+                                        <div class="text-xs text-gray-500 mt-0.5">Last active: 1 week ago</div>
+                                    </a>
+                                    <a href="project-detail.html?project=4" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition">
+                                        <div class="font-medium">Retail Store Build</div>
+                                        <div class="text-xs text-gray-500 mt-0.5">Last active: 3 weeks ago</div>
+                                    </a>
+                                    <a href="project-detail.html?project=5" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition">
+                                        <div class="font-medium">Residential Development</div>
+                                        <div class="text-xs text-gray-500 mt-0.5">Last active: 1 month ago</div>
+                                    </a>
+                                </div>
+                                <div class="px-4 py-2">
+                                    <a href="dashboard.html" class="block px-3 py-2 text-sm text-blue-600 hover:bg-blue-50 rounded-md transition font-medium">
+                                        + Create New Project
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="main-chat.html?project=1" class="px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-md transition">Chat</a>
+                        <a href="email-list.html?project=1" class="px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-md transition">Emails</a>
+                        <a href="documents-repository.html?project=1" class="px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-md transition">Documents</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Empty Chat Messages Area -->
+            <div class="flex-1 overflow-y-auto bg-gray-50 flex items-center justify-center px-4 py-6" id="chatMessages">
+                <div class="max-w-2xl mx-auto text-center">
+                    <div class="mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                            AI
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2">Start a New Conversation</h2>
+                        <p class="text-gray-600 mb-6">Ask me anything about your project. I can help with emails, documents, deadlines, and more.</p>
+                    </div>
+
+                    <!-- Suggested Questions (Dynamic from Previous Chats) -->
+                    <div id="suggestedQuestions" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+                        <!-- Questions will be dynamically loaded here -->
+                    </div>
+
+                    <p class="text-xs text-gray-500">Or type your question below to get started</p>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="bg-white border-t border-gray-200 px-4 py-4">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex items-end space-x-3">
+                        <div class="flex-1 relative">
+                            <textarea 
+                                id="messageInput"
+                                rows="1"
+                                placeholder="Type your message..."
+                                class="w-full px-4 py-3 pr-24 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none text-sm"
+                                style="min-height: 48px; max-height: 120px;"
+                            ></textarea>
+                            <div class="absolute right-3 bottom-3 flex items-center space-x-1">
+                                <button onclick="openContextModal()" class="p-1.5 text-gray-400 hover:text-blue-600 transition rounded-lg hover:bg-gray-100" title="Add context">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                </button>
+                                <button class="p-1.5 text-gray-400 hover:text-gray-600 transition rounded-lg hover:bg-gray-100" title="Attach file">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <button 
+                            id="sendButton"
+                            class="flex-shrink-0 w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white flex items-center justify-center transition shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+                            title="Send message"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2 text-center">
+                        AI can reference emails and documents from this project
+                    </p>
+                </div>
+            </div>
+
+    <!-- Context Modal -->
+    <div id="contextModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl shadow-xl max-w-3xl w-full mx-4 max-h-[90vh] flex flex-col">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-semibold text-gray-900">Add Context to Chat</h2>
+                    <button onclick="closeContextModal()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <p class="text-sm text-gray-600 mt-2">Select resources to include in the AI context for this conversation</p>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-6">
+                <div class="space-y-6">
+                    <!-- All Project Resources -->
+                    <div>
+                        <label class="flex items-center space-x-3 p-4 border-2 border-gray-200 rounded-lg hover:border-blue-500 cursor-pointer transition">
+                            <input type="checkbox" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500" id="allResources">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-lg">📦</span>
+                                    <span class="font-semibold text-gray-900">All Project Resources</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1">Include all emails, documents, and data from this project</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Specific Documents -->
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">Documents</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" name="context-doc" value="electrical-permit">
+                                <div class="flex-1">
+                                    <span class="text-sm font-medium text-gray-900">electrical-permit-application.pdf</span>
+                                    <p class="text-xs text-gray-500">2.4 MB • PDF • Mar 15, 2024</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" name="context-doc" value="floor-plan">
+                                <div class="flex-1">
+                                    <span class="text-sm font-medium text-gray-900">floor-plan-level-3.dwg</span>
+                                    <p class="text-xs text-gray-500">5.1 MB • Drawing • Mar 20, 2024</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" name="context-doc" value="foundation-specs">
+                                <div class="flex-1">
+                                    <span class="text-sm font-medium text-gray-900">foundation-specifications.pdf</span>
+                                    <p class="text-xs text-gray-500">3.8 MB • PDF • Mar 18, 2024</p>
+                                </div>
+                            </label>
+                            <a href="documents-repository.html?project=1" class="block text-center py-2 text-sm text-blue-600 hover:text-blue-700">
+                                View all documents →
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Specific Emails -->
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">Emails</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" name="context-email" value="email-1">
+                                <div class="flex-1">
+                                    <span class="text-sm font-medium text-gray-900">Re: Electrical Permit Application Status</span>
+                                    <p class="text-xs text-gray-500">From: John Smith • 2 hours ago</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" name="context-email" value="email-2">
+                                <div class="flex-1">
+                                    <span class="text-sm font-medium text-gray-900">Material Delivery Schedule Update</span>
+                                    <p class="text-xs text-gray-500">From: Sarah Johnson • 5 hours ago</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" name="context-email" value="email-3">
+                                <div class="flex-1">
+                                    <span class="text-sm font-medium text-gray-900">Foundation Inspection Scheduled</span>
+                                    <p class="text-xs text-gray-500">From: Mike Davis • 1 day ago</p>
+                                </div>
+                            </label>
+                            <a href="email-list.html?project=1" class="block text-center py-2 text-sm text-blue-600 hover:text-blue-700">
+                                View all emails →
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Previous Chats -->
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">Previous Chats</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" name="context-chat" value="chat-1">
+                                <div class="flex-1">
+                                    <span class="text-sm font-medium text-gray-900">Electrical Permits Status</span>
+                                    <p class="text-xs text-gray-500">2 hours ago • 4 messages</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" name="context-chat" value="chat-2">
+                                <div class="flex-1">
+                                    <span class="text-sm font-medium text-gray-900">Foundation Work Update</span>
+                                    <p class="text-xs text-gray-500">1 day ago • 6 messages</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" name="context-chat" value="chat-3">
+                                <div class="flex-1">
+                                    <span class="text-sm font-medium text-gray-900">Material Delivery Schedule</span>
+                                    <p class="text-xs text-gray-500">2 days ago • 3 messages</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-gray-200 bg-gray-50">
+                <div class="flex items-center justify-between">
+                    <div class="text-sm text-gray-600">
+                        <span id="selectedCount">0</span> items selected
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button onclick="closeContextModal()" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium">
+                            Cancel
+                        </button>
+                        <button onclick="applyContext()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium">
+                            Add to Context
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-resize textarea
+        const textarea = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const chatMessages = document.getElementById('chatMessages');
+        
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+            sendButton.disabled = this.value.trim().length === 0;
+        });
+
+        // Send on Enter (Shift+Enter for new line)
+        textarea.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (this.value.trim().length > 0) {
+                    // In real app, this would send the message and navigate to chat
+                    window.location.href = 'main-chat.html?project=1';
+                }
+            }
+        });
+
+        // Previous questions from chat history (in real app, this would come from API)
+        const previousQuestions = [
+            {
+                question: "What's the status of the electrical permits for this project?",
+                icon: "📧",
+                color: "blue",
+                timestamp: "2 hours ago"
+            },
+            {
+                question: "Can you draft an email to the contractor asking for an update on the foundation work?",
+                icon: "✉️",
+                color: "blue",
+                timestamp: "1 day ago"
+            },
+            {
+                question: "Review the foundation specifications document and summarize the key requirements",
+                icon: "📁",
+                color: "green",
+                timestamp: "2 days ago"
+            },
+            {
+                question: "What deadlines are coming up in the next week?",
+                icon: "⏰",
+                color: "yellow",
+                timestamp: "3 days ago"
+            },
+            {
+                question: "Based on the recent emails and documents, what should I focus on this week?",
+                icon: "💡",
+                color: "purple",
+                timestamp: "4 days ago"
+            },
+            {
+                question: "Show me all emails related to the electrical permit application",
+                icon: "📧",
+                color: "blue",
+                timestamp: "5 days ago"
+            }
+        ];
+
+        // Render suggested questions dynamically
+        function renderSuggestedQuestions() {
+            const container = document.getElementById('suggestedQuestions');
+            const questionsToShow = previousQuestions.slice(0, 4); // Show top 4 most recent
+            
+            if (questionsToShow.length === 0) {
+                // Show default suggestions if no previous questions
+                container.innerHTML = `
+                    <button class="p-4 bg-white border border-gray-200 rounded-lg hover:border-blue-500 hover:shadow-md transition text-left group suggested-question" data-question="What's the status of the electrical permits for this project?">
+                        <div class="flex items-start space-x-3">
+                            <div class="flex-shrink-0 w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center group-hover:bg-blue-200 transition">
+                                <span class="text-lg">📧</span>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900 text-sm mb-1">What's the status of the electrical permits for this project?</p>
+                                <p class="text-xs text-gray-500">Check permit status and requirements</p>
+                            </div>
+                        </div>
+                    </button>
+                    <button class="p-4 bg-white border border-gray-200 rounded-lg hover:border-blue-500 hover:shadow-md transition text-left group suggested-question" data-question="Can you draft an email to the contractor asking for an update on the foundation work?">
+                        <div class="flex items-start space-x-3">
+                            <div class="flex-shrink-0 w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center group-hover:bg-green-200 transition">
+                                <span class="text-lg">✉️</span>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900 text-sm mb-1">Can you draft an email to the contractor asking for an update on the foundation work?</p>
+                                <p class="text-xs text-gray-500">Get help drafting professional emails</p>
+                            </div>
+                        </div>
+                    </button>
+                `;
+            } else {
+                container.innerHTML = questionsToShow.map((item, index) => {
+                    const colorClasses = {
+                        blue: 'bg-blue-100 group-hover:bg-blue-200',
+                        green: 'bg-green-100 group-hover:bg-green-200',
+                        yellow: 'bg-yellow-100 group-hover:bg-yellow-200',
+                        purple: 'bg-purple-100 group-hover:bg-purple-200'
+                    };
+                    
+                    return `
+                        <button class="p-4 bg-white border border-gray-200 rounded-lg hover:border-blue-500 hover:shadow-md transition text-left group suggested-question" data-question="${item.question.replace(/"/g, '&quot;')}">
+                            <div class="flex items-start space-x-3">
+                                <div class="flex-shrink-0 w-8 h-8 ${colorClasses[item.color] || 'bg-gray-100'} rounded-lg flex items-center justify-center transition">
+                                    <span class="text-lg">${item.icon}</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-medium text-gray-900 text-sm mb-1">${item.question}</p>
+                                    <p class="text-xs text-gray-500">${item.timestamp}</p>
+                                </div>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            // Add click handlers to suggested questions
+            container.querySelectorAll('.suggested-question').forEach(button => {
+                button.addEventListener('click', function() {
+                    const question = this.getAttribute('data-question');
+                    textarea.value = question;
+                    textarea.focus();
+                    textarea.style.height = 'auto';
+                    textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+                    sendButton.disabled = false;
+                });
+            });
+        }
+
+        // Initialize suggested questions
+        renderSuggestedQuestions();
+
+        // Initial button state
+        sendButton.disabled = true;
+
+        // Context Modal Functions
+        function openContextModal() {
+            document.getElementById('contextModal').classList.remove('hidden');
+            updateSelectedCount();
+        }
+
+        function closeContextModal() {
+            document.getElementById('contextModal').classList.add('hidden');
+        }
+
+        function updateSelectedCount() {
+            const checkboxes = document.querySelectorAll('#contextModal input[type="checkbox"]:checked');
+            const count = checkboxes.length;
+            document.getElementById('selectedCount').textContent = count;
+        }
+
+        function applyContext() {
+            const selected = [];
+            const allResources = document.getElementById('allResources').checked;
+            
+            if (allResources) {
+                selected.push('All Project Resources');
+            } else {
+                document.querySelectorAll('input[name="context-doc"]:checked').forEach(cb => {
+                    selected.push('Document: ' + cb.closest('label').querySelector('.font-medium').textContent);
+                });
+                document.querySelectorAll('input[name="context-email"]:checked').forEach(cb => {
+                    selected.push('Email: ' + cb.closest('label').querySelector('.font-medium').textContent);
+                });
+                document.querySelectorAll('input[name="context-chat"]:checked').forEach(cb => {
+                    selected.push('Chat: ' + cb.closest('label').querySelector('.font-medium').textContent);
+                });
+            }
+
+            if (selected.length > 0) {
+                // In real app, this would add context to the chat
+                console.log('Adding context:', selected);
+                alert('Context added: ' + selected.join(', '));
+            }
+            
+            closeContextModal();
+        }
+
+        // Update count when checkboxes change
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('contextModal');
+            if (modal) {
+                modal.addEventListener('change', function(e) {
+                    if (e.target.type === 'checkbox') {
+                        if (e.target.id === 'allResources' && e.target.checked) {
+                            // Uncheck all others when "All Resources" is selected
+                            document.querySelectorAll('input[name="context-doc"], input[name="context-email"], input[name="context-chat"]').forEach(cb => {
+                                cb.checked = false;
+                            });
+                        } else if (e.target.checked) {
+                            // Uncheck "All Resources" when specific items are selected
+                            document.getElementById('allResources').checked = false;
+                        }
+                        updateSelectedCount();
+                    }
+                });
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('contextModal')?.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeContextModal();
+            }
+        });
+
+        // Project data (in real app, this would come from an API)
+        const projects = {
+            '1': { name: 'Downtown Office Building' },
+            '2': { name: 'Riverside Apartment Complex' },
+            '3': { name: 'Warehouse Renovation' },
+            '4': { name: 'Retail Store Build' },
+            '5': { name: 'Residential Development' }
+        };
+
+        // Update project name in dropdown based on current project
+        const urlParams = new URLSearchParams(window.location.search);
+        const projectId = urlParams.get('project') || '1';
+        
+        if (projects[projectId]) {
+            const projectName = projects[projectId].name;
+            const projectLink = `project-detail.html?project=${projectId}`;
+            
+            // Update dropdown button
+            const currentProjectNameEl = document.getElementById('currentProjectName');
+            if (currentProjectNameEl) {
+                currentProjectNameEl.textContent = projectName;
+                currentProjectNameEl.href = projectLink;
+            }
+            
+            // Update active project in dropdown
+            const activeProjectLinkEl = document.getElementById('activeProjectLink');
+            if (activeProjectLinkEl) {
+                activeProjectLinkEl.textContent = projectName;
+                activeProjectLinkEl.href = projectLink;
+            }
+        }
+
+        // Project Dropdown Toggle
+        function toggleProjectDropdown() {
+            const menu = document.getElementById('projectDropdownMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('projectDropdown');
+            const menu = document.getElementById('projectDropdownMenu');
+            if (dropdown && !dropdown.contains(event.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+    </script>
+    <script src="color-scheme-selector.js"></script>
+</body>
+</html>
+

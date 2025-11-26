@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture & Requirements Document - Construction Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        .mermaid { text-align: center; }
+        code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        
+        /* Flow blocks - light background with dark text */
+        pre.text-gray-700 {
+            background: #f9fafb !important;
+            color: #374151 !important;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+            line-height: 1.6;
+            white-space: pre;
+            border: 1px solid #e5e7eb;
+        }
+        
+        /* Code blocks - dark background with light text */
+        pre:not(.text-gray-700) {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        
+        /* Code inside pre blocks */
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+            font-size: inherit;
+        }
+        
+        /* Ensure code blocks inside pre have proper styling */
+        pre:not(.text-gray-700) code {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="max-w-6xl mx-auto py-12 px-6">
+        <!-- Header -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <div class="flex items-center space-x-4 mb-4">
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center">
+                    <span class="text-3xl text-white font-bold">🏗️</span>
+                </div>
+                <div>
+                    <h1 class="text-4xl font-bold text-gray-900">Construction Assistant Platform</h1>
+                    <p class="text-xl text-gray-600 mt-1">Architecture & Requirements Document</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 pt-6 mt-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div>
+                        <p class="text-gray-500">Version</p>
+                        <p class="font-semibold text-gray-900">1.0.0</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">Date</p>
+                        <p class="font-semibold text-gray-900">2024</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">Status</p>
+                        <p class="font-semibold text-green-600">Phase 1 - Planning</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Table of Contents</h2>
+            <ol class="space-y-2 text-gray-700">
+                <li><a href="#tech-stack" class="text-blue-600 hover:text-blue-700">1. Recommended Tech Stack</a></li>
+                <li><a href="#system-architecture" class="text-blue-600 hover:text-blue-700">2. System Architecture</a></li>
+                <li><a href="#backend-structure" class="text-blue-600 hover:text-blue-700">3. Backend Structure</a></li>
+                <li><a href="#database-schema" class="text-blue-600 hover:text-blue-700">4. Database Schema</a></li>
+                <li><a href="#file-storage" class="text-blue-600 hover:text-blue-700">5. File Storage Structure</a></li>
+                <li><a href="#email-pipeline" class="text-blue-600 hover:text-blue-700">6. Email Pipeline Architecture</a></li>
+                <li><a href="#ai-integration" class="text-blue-600 hover:text-blue-700">7. AI Integration Flow</a></li>
+                <li><a href="#frontend-structure" class="text-blue-600 hover:text-blue-700">8. Front-end Component Structure</a></li>
+                <li><a href="#phase1-features" class="text-blue-600 hover:text-blue-700">9. First-Phase Features & Deliverables</a></li>
+            </ol>
+        </div>
+
+        <!-- 1. Tech Stack -->
+        <section id="tech-stack" class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">1. Recommended Tech Stack</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Backend</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Django 4.2+</h4>
+                            <p class="text-sm text-gray-600">Python web framework for rapid development, built-in admin, and security features</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">PostgreSQL 15+</h4>
+                            <p class="text-sm text-gray-600">Relational database for structured data, projects, users, emails, and relationships</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Django REST Framework</h4>
+                            <p class="text-sm text-gray-600">RESTful API development with authentication, serialization, and viewsets</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Celery + Redis</h4>
+                            <p class="text-sm text-gray-600">Asynchronous task processing for email ingestion and AI processing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Frontend</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">React 18+</h4>
+                            <p class="text-sm text-gray-600">Component-based UI library for building interactive interfaces</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">TypeScript</h4>
+                            <p class="text-sm text-gray-600">Type-safe JavaScript for better code quality and maintainability</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Tailwind CSS</h4>
+                            <p class="text-sm text-gray-600">Utility-first CSS framework for rapid UI development</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">React Query / TanStack Query</h4>
+                            <p class="text-sm text-gray-600">Data fetching, caching, and synchronization with backend APIs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Storage & Services</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">AWS S3</h4>
+                            <p class="text-sm text-gray-600">Object storage for documents, drawings, PDFs, images, and spreadsheets</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Gmail API</h4>
+                            <p class="text-sm text-gray-600">OAuth 2.0 integration for email ingestion and sending</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">OpenAI API / Anthropic Claude</h4>
+                            <p class="text-sm text-gray-600">AI chat functionality with context management</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">AWS Textract / Tesseract</h4>
+                            <p class="text-sm text-gray-600">PDF and image text extraction for AI context</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">DevOps & Infrastructure</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Docker & Docker Compose</h4>
+                            <p class="text-sm text-gray-600">Containerization for development and deployment</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">AWS EC2 / ECS</h4>
+                            <p class="text-sm text-gray-600">Application hosting and container orchestration</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Nginx</h4>
+                            <p class="text-sm text-gray-600">Reverse proxy and static file serving</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">GitHub Actions / CI/CD</h4>
+                            <p class="text-sm text-gray-600">Automated testing and deployment pipelines</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. System Architecture -->
+        <section id="system-architecture" class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">2. System Architecture</h2>
+            
+            <div class="bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">High-Level Architecture Diagram</h3>
+                <div class="bg-white p-6 rounded-lg border border-gray-300">
+                    <pre class="text-xs text-gray-700">
+┌─────────────────────────────────────────────────────────────────┐
+│                         CLIENT LAYER                             │
+│  ┌──────────────────────────────────────────────────────────┐   │
+│  │  React Frontend (TypeScript + Tailwind CSS)              │   │
+│  │  - Chat Interface                                        │   │
+│  │  - Project Management                                    │   │
+│  │  - Email Interface                                        │   │
+│  │  - Document Repository                                   │   │
+│  └──────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────┘
+                              ↕ HTTPS/REST API
+┌─────────────────────────────────────────────────────────────────┐
+│                        APPLICATION LAYER                         │
+│  ┌──────────────────────────────────────────────────────────┐   │
+│  │  Django REST Framework API                                │   │
+│  │  - Authentication & Authorization                         │   │
+│  │  - Project Management                                    │   │
+│  │  - Email Management                                       │   │
+│  │  - Document Management                                    │   │
+│  │  - Chat/AI Integration                                   │   │
+│  └──────────────────────────────────────────────────────────┘   │
+│                                                                   │
+│  ┌──────────────────────────────────────────────────────────┐   │
+│  │  Celery Workers (Async Tasks)                            │   │
+│  │  - Email Ingestion                                        │   │
+│  │  - Document Processing                                    │   │
+│  │  - AI Context Building                                    │   │
+│  └──────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────┘
+                              ↕
+┌─────────────────────────────────────────────────────────────────┐
+│                          DATA LAYER                               │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐         │
+│  │ PostgreSQL   │  │   Redis      │  │   AWS S3     │         │
+│  │ - Users      │  │ - Task Queue │  │ - Documents  │         │
+│  │ - Projects   │  │ - Cache      │  │ - Files      │         │
+│  │ - Emails     │  │ - Sessions   │  │ - Images     │         │
+│  │ - Documents  │  │              │  │             │         │
+│  │ - Chats      │  │              │  │             │         │
+│  └──────────────┘  └──────────────┘  └──────────────┘         │
+└─────────────────────────────────────────────────────────────────┘
+                              ↕
+┌─────────────────────────────────────────────────────────────────┐
+│                      EXTERNAL SERVICES                            │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐         │
+│  │ Gmail API   │  │  OpenAI API  │  │ AWS Textract │         │
+│  │ - OAuth     │  │ - Chat       │  │ - OCR        │         │
+│  │ - Email     │  │ - Context    │  │ - Extraction │         │
+│  └──────────────┘  └──────────────┘  └──────────────┘         │
+└─────────────────────────────────────────────────────────────────┘
+                    </pre>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="border-l-4 border-blue-500 pl-4">
+                    <h3 class="font-semibold text-gray-900 mb-2">Key Architecture Principles</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>• <strong>Separation of Concerns:</strong> Clear boundaries between frontend, backend, and data layers</li>
+                        <li>• <strong>RESTful API:</strong> Stateless API design for scalability</li>
+                        <li>• <strong>Asynchronous Processing:</strong> Background tasks for heavy operations</li>
+                        <li>• <strong>Project Isolation:</strong> Strict data separation between projects at database and storage levels</li>
+                        <li>• <strong>Scalability:</strong> Horizontal scaling capability for workers and API servers</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Backend Structure -->
+        <section id="backend-structure" class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">3. Backend Structure</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Django Project Structure</h3>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                        <pre class="text-sm"><code>construction_assistant/
+├── manage.py
+├── requirements.txt
+├── docker-compose.yml
+├── Dockerfile
+├── config/
+│   ├── __init__.py
+│   ├── settings/
+│   │   ├── __init__.py
+│   │   ├── base.py
+│   │   ├── development.py
+│   │   ├── production.py
+│   │   └── testing.py
+│   ├── urls.py
+│   └── wsgi.py
+├── apps/
+│   ├── accounts/
+│   │   ├── models.py          # User, UserProfile
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── urls.py
+│   │   └── permissions.py
+│   ├── projects/
+│   │   ├── models.py          # Project, ProjectMember
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── urls.py
+│   │   └── permissions.py
+│   ├── emails/
+│   │   ├── models.py          # Email, EmailAttachment, EmailCategory
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── urls.py
+│   │   ├── gmail_service.py   # Gmail API integration
+│   │   └── tasks.py           # Celery tasks for ingestion
+│   ├── documents/
+│   │   ├── models.py          # Document, DocumentVersion
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── urls.py
+│   │   ├── s3_service.py      # AWS S3 integration
+│   │   └── tasks.py           # Text extraction tasks
+│   ├── chat/
+│   │   ├── models.py          # ChatSession, ChatMessage
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── urls.py
+│   │   ├── ai_service.py      # AI integration
+│   │   └── context_builder.py # Context management
+│   └── core/
+│       ├── middleware.py      # Project context middleware
+│       ├── utils.py
+│       └── exceptions.py
+└── celery_app/
+    ├── __init__.py
+    └── celery.py</code></pre>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Key Backend Components</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Authentication & Authorization</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• JWT-based authentication</li>
+                                <li>• Gmail OAuth integration</li>
+                                <li>• Project-level permissions</li>
+                                <li>• Role-based access control</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">API Endpoints</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• RESTful API design</li>
+                                <li>• Versioned endpoints (/api/v1/)</li>
+                                <li>• Pagination support</li>
+                                <li>• Filtering and search</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Middleware</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Project context middleware</li>
+                                <li>• Request logging</li>
+                                <li>• CORS handling</li>
+                                <li>• Error handling</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Background Tasks</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Email ingestion workers</li>
+                                <li>• Document processing</li>
+                                <li>• AI context building</li>
+                                <li>• Scheduled tasks</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Database Schema -->
+        <section id="database-schema" class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">4. Database Schema</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Core Models</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-3">User & Authentication</h4>
+                            <pre class="text-xs"><code>User (Django built-in)
+├── id (PK)
+├── email
+├── username
+├── password (hashed)
+├── is_active
+├── is_staff
+└── date_joined
+
+UserProfile
+├── id (PK)
+├── user (FK → User, OneToOne)
+├── full_name
+├── gmail_oauth_token (encrypted)
+├── gmail_refresh_token (encrypted)
+├── gmail_connected_at
+└── created_at</code></pre>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-3">Projects</h4>
+                            <pre class="text-xs"><code>Project
+├── id (PK, UUID)
+├── name
+├── description
+├── owner (FK → User)
+├── status (choices: active, on_hold, completed, archived)
+├── start_date
+├── expected_completion_date
+├── created_at
+├── updated_at
+└── is_active
+
+ProjectMember
+├── id (PK)
+├── project (FK → Project)
+├── user (FK → User)
+├── role (choices: owner, admin, member, viewer)
+├── joined_at
+└── unique_together: (project, user)</code></pre>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-3">Emails</h4>
+                            <pre class="text-xs"><code>Email
+├── id (PK, UUID)
+├── project (FK → Project, nullable)
+├── user (FK → User)
+├── gmail_message_id (unique)
+├── thread_id
+├── subject
+├── sender_email
+├── sender_name
+├── recipient_emails (JSON)
+├── cc_emails (JSON)
+├── bcc_emails (JSON)
+├── body_text
+├── body_html
+├── received_at
+├── sent_at
+├── is_read
+├── is_starred
+├── is_archived
+├── created_at
+└── updated_at
+
+EmailAttachment
+├── id (PK)
+├── email (FK → Email)
+├── filename
+├── content_type
+├── size_bytes
+├── s3_key
+└── created_at
+
+EmailCategory
+├── id (PK)
+├── email (FK → Email)
+├── project (FK → Project)
+├── category_type (choices: permits, contractors, suppliers, general)
+└── created_at</code></pre>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-3">Documents</h4>
+                            <pre class="text-xs"><code>Document
+├── id (PK, UUID)
+├── project (FK → Project)
+├── uploaded_by (FK → User)
+├── name
+├── description
+├── file_type (choices: pdf, dwg, xlsx, docx, jpg, png, etc.)
+├── file_size_bytes
+├── s3_bucket
+├── s3_key
+├── s3_url (signed URL, temporary)
+├── mime_type
+├── category (choices: specification, drawing, pdf, spreadsheet, image, other)
+├── tags (JSON array)
+├── extracted_text (for AI context, nullable)
+├── extraction_status (choices: pending, processing, completed, failed)
+├── created_at
+└── updated_at
+
+DocumentVersion
+├── id (PK)
+├── document (FK → Document)
+├── version_number
+├── s3_key
+├── uploaded_by (FK → User)
+├── change_notes
+└── created_at</code></pre>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-3">Chat & AI</h4>
+                            <pre class="text-xs"><code>ChatSession
+├── id (PK, UUID)
+├── project (FK → Project)
+├── user (FK → User)
+├── title (auto-generated from first message)
+├── created_at
+└── updated_at
+
+ChatMessage
+├── id (PK, UUID)
+├── session (FK → ChatSession)
+├── role (choices: user, assistant, system)
+├── content
+├── referenced_emails (JSON array of Email IDs)
+├── referenced_documents (JSON array of Document IDs)
+├── ai_model_used
+├── tokens_used
+├── created_at
+└── metadata (JSON)
+
+AIContext
+├── id (PK)
+├── project (FK → Project)
+├── context_type (choices: email_summary, document_summary, project_summary)
+├── content (JSON)
+├── last_updated_at
+└── version</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Key Database Constraints</h3>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li>• <strong>Project Isolation:</strong> All project-related data (emails, documents, chats) must have a foreign key to Project</li>
+                            <li>• <strong>Unique Constraints:</strong> Gmail message IDs, S3 keys, and project-user combinations</li>
+                            <li>• <strong>Indexes:</strong> Created on frequently queried fields (project_id, user_id, created_at, email received_at)</li>
+                            <li>• <strong>Soft Deletes:</strong> Use is_active flags instead of hard deletes for data retention</li>
+                            <li>• <strong>Cascading:</strong> Proper CASCADE/SET_NULL relationships for data integrity</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. File Storage Structure -->
+        <section id="file-storage" class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">5. File Storage Structure</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">AWS S3 Bucket Organization</h3>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                        <pre class="text-sm"><code>s3://construction-assistant-storage/
+│
+├── projects/
+│   ├── {project_uuid}/
+│   │   ├── documents/
+│   │   │   ├── {document_uuid}/
+│   │   │   │   ├── original/
+│   │   │   │   │   └── {filename}
+│   │   │   │   └── versions/
+│   │   │   │       └── v{version_number}_{filename}
+│   │   │   └── ...
+│   │   ├── email-attachments/
+│   │   │   ├── {email_uuid}/
+│   │   │   │   └── {attachment_filename}
+│   │   │   └── ...
+│   │   └── extracted-text/
+│   │       └── {document_uuid}.txt
+│   └── ...
+│
+├── user-uploads/
+│   └── {user_id}/
+│       └── temp/
+│           └── {temporary_files}
+│
+└── system/
+    └── templates/
+        └── {email_templates, etc.}</code></pre>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Storage Policies</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Access Control</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Private bucket with IAM policies</li>
+                                <li>• Pre-signed URLs for temporary access</li>
+                                <li>• Project-based access restrictions</li>
+                                <li>• User-based upload permissions</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Lifecycle Management</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• No automatic deletion (retention policy)</li>
+                                <li>• Versioning enabled for documents</li>
+                                <li>• Glacier storage for archived projects</li>
+                                <li>• Regular backups to separate region</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">File Types Supported</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• PDFs (specifications, reports)</li>
+                                <li>• DWG (drawings, CAD files)</li>
+                                <li>• Office files (XLSX, DOCX)</li>
+                                <li>• Images (JPG, PNG, TIFF)</li>
+                                <li>• Other construction-related formats</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Size Limits</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Maximum file size: 50MB per file</li>
+                                <li>• Batch upload: 10 files at once</li>
+                                <li>• Total project storage: Unlimited</li>
+                                <li>• Compression for large files</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Email Pipeline Architecture -->
+        <section id="email-pipeline" class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">6. Email Pipeline Architecture</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Email Ingestion Flow</h3>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                        <pre class="text-xs text-gray-700">
+1. User connects Gmail account via OAuth 2.0
+   ↓
+2. Store OAuth tokens (encrypted) in UserProfile
+   ↓
+3. Initial sync: Fetch all emails from Gmail API
+   ↓
+4. Background worker (Celery) processes emails:
+   ├── Parse email metadata (sender, recipients, subject, date)
+   ├── Extract email body (text + HTML)
+   ├── Download attachments → S3
+   ├── Categorize email (AI-based or rule-based)
+   ├── Attempt project association (keyword matching, sender analysis)
+   └── Store in database with project link
+   ↓
+5. Continuous sync: Poll Gmail API every 15 minutes
+   ├── Check for new emails (since last sync)
+   ├── Process new emails (same pipeline)
+   └── Update existing emails if modified
+   ↓
+6. Real-time updates: WebSocket notifications to frontend
+                        </pre>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Email Categorization</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Automatic Categorization</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Keyword matching (permits, contractors, suppliers)</li>
+                                <li>• Sender domain analysis</li>
+                                <li>• Subject line patterns</li>
+                                <li>• AI-based classification (optional)</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Project Association</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Project name in subject/body</li>
+                                <li>• Known contacts per project</li>
+                                <li>• User manual assignment</li>
+                                <li>• AI context matching</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Email Sending Flow</h3>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                        <pre class="text-xs text-gray-700">
+1. User composes email in frontend
+   ↓
+2. AI suggests subject, recipients, content (optional)
+   ↓
+3. User reviews and confirms
+   ↓
+4. Frontend sends to Django API
+   ↓
+5. Backend validates:
+   ├── Recipients (from Gmail contacts)
+   ├── Project association
+   ├── User permissions
+   └── Content validation
+   ↓
+6. Send via Gmail API (using stored OAuth token)
+   ↓
+7. Store sent email in database
+   ├── Link to project
+   ├── Store in "Sent" folder
+   └── Update AI context
+   ↓
+8. Notify user of success/failure
+                        </pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. AI Integration Flow -->
+        <section id="ai-integration" class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">7. AI Integration Flow</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Chat Interface Flow</h3>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                        <pre class="text-xs text-gray-700">
+1. User sends message in chat interface
+   ↓
+2. Backend receives request with:
+   ├── Project ID (from active project context)
+   ├── Chat session ID
+   ├── User message
+   └── Previous conversation history
+   ↓
+3. Context Builder assembles project context:
+   ├── Recent emails (last 30 days, top 10)
+   ├── Relevant documents (by keywords, recent uploads)
+   ├── Previous chat messages (last 20)
+   ├── Project metadata (name, status, dates)
+   └── User preferences
+   ↓
+4. Validate context:
+   ├── Ensure all data belongs to active project
+   ├── Check for data leakage between projects
+   └── Filter sensitive information if needed
+   ↓
+5. Build AI prompt:
+   ├── System prompt (project context, instructions)
+   ├── User message
+   ├── Relevant email snippets
+   ├── Document summaries/extracts
+   └── Conversation history
+   ↓
+6. Call AI API (OpenAI/Anthropic):
+   ├── Send prompt with context
+   ├── Receive response
+   └── Track token usage
+   ↓
+7. Process AI response:
+   ├── Extract referenced emails/documents
+   ├── Format response for frontend
+   ├── Store in database
+   └── Update AI context cache
+   ↓
+8. Return response to frontend
+   ↓
+9. Frontend displays with references
+                        </pre>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Context Management</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Project Isolation</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Strict project ID filtering</li>
+                                <li>• Middleware enforces project context</li>
+                                <li>• Database queries scoped to project</li>
+                                <li>• No cross-project data in AI context</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Context Building</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Smart document selection (relevance scoring)</li>
+                                <li>• Email summarization for large threads</li>
+                                <li>• Token limit management (max 8000 tokens)</li>
+                                <li>• Caching frequently accessed contexts</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Document Processing</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• PDF text extraction (AWS Textract/Tesseract)</li>
+                                <li>• Image OCR for scanned documents</li>
+                                <li>• Structured data extraction</li>
+                                <li>• Background processing for large files</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">AI Features</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Email draft suggestions</li>
+                                <li>• Document analysis and insights</li>
+                                <li>• Project status recommendations</li>
+                                <li>• Question answering with citations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">AI Service Configuration</h3>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <pre class="text-sm"><code># AI Service Settings
+AI_PROVIDER = "openai"  # or "anthropic"
+AI_MODEL = "gpt-4-turbo-preview"  # or "claude-3-opus"
+AI_MAX_TOKENS = 2000
+AI_TEMPERATURE = 0.7
+AI_CONTEXT_WINDOW = 8000
+
+# Context Limits
+MAX_EMAILS_IN_CONTEXT = 10
+MAX_DOCUMENTS_IN_CONTEXT = 5
+MAX_CHAT_HISTORY = 20
+MAX_DOCUMENT_EXTRACT_LENGTH = 2000  # characters</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Front-end Component Structure -->
+        <section id="frontend-structure" class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">8. Front-end Component Structure</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">React Application Structure</h3>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                        <pre class="text-sm"><code>src/
+├── components/
+│   ├── common/
+│   │   ├── Button.tsx
+│   │   ├── Input.tsx
+│   │   ├── Modal.tsx
+│   │   ├── LoadingSpinner.tsx
+│   │   └── ErrorBoundary.tsx
+│   ├── layout/
+│   │   ├── Header.tsx
+│   │   ├── Sidebar.tsx
+│   │   ├── ProjectSidebar.tsx
+│   │   └── Layout.tsx
+│   ├── chat/
+│   │   ├── ChatInterface.tsx
+│   │   ├── MessageList.tsx
+│   │   ├── MessageItem.tsx
+│   │   ├── MessageInput.tsx
+│   │   └── AIContextIndicator.tsx
+│   ├── projects/
+│   │   ├── ProjectList.tsx
+│   │   ├── ProjectCard.tsx
+│   │   ├── ProjectSettings.tsx
+│   │   └── ProjectSelector.tsx
+│   ├── emails/
+│   │   ├── EmailList.tsx
+│   │   ├── EmailItem.tsx
+│   │   ├── EmailDetail.tsx
+│   │   ├── EmailCompose.tsx
+│   │   ├── EmailComposer.tsx
+│   │   └── ContactSelector.tsx
+│   └── documents/
+│       ├── DocumentGrid.tsx
+│       ├── DocumentCard.tsx
+│       ├── DocumentUpload.tsx
+│       ├── DocumentViewer.tsx
+│       └── DocumentFilter.tsx
+├── pages/
+│   ├── Login.tsx
+│   ├── SignUp.tsx
+│   ├── Dashboard.tsx
+│   ├── Chat.tsx
+│   ├── Emails.tsx
+│   ├── Documents.tsx
+│   └── Settings.tsx
+├── hooks/
+│   ├── useAuth.ts
+│   ├── useProject.ts
+│   ├── useChat.ts
+│   ├── useEmails.ts
+│   ├── useDocuments.ts
+│   └── useWebSocket.ts
+├── services/
+│   ├── api.ts
+│   ├── auth.ts
+│   ├── projects.ts
+│   ├── emails.ts
+│   ├── documents.ts
+│   ├── chat.ts
+│   └── websocket.ts
+├── store/
+│   ├── authSlice.ts
+│   ├── projectSlice.ts
+│   ├── chatSlice.ts
+│   └── store.ts
+├── utils/
+│   ├── formatters.ts
+│   ├── validators.ts
+│   └── constants.ts
+├── types/
+│   ├── user.ts
+│   ├── project.ts
+│   ├── email.ts
+│   ├── document.ts
+│   └── chat.ts
+└── App.tsx</code></pre>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Key Frontend Features</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">State Management</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Redux Toolkit for global state</li>
+                                <li>• React Query for server state</li>
+                                <li>• Local state for UI components</li>
+                                <li>• Context API for project context</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Routing</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• React Router v6</li>
+                                <li>• Protected routes</li>
+                                <li>• Project-scoped routes</li>
+                                <li>• Deep linking support</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Real-time Updates</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• WebSocket for chat messages</li>
+                                <li>• Polling for email updates</li>
+                                <li>• Optimistic UI updates</li>
+                                <li>• Toast notifications</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">UI/UX</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Tailwind CSS for styling</li>
+                                <li>• Responsive design</li>
+                                <li>• Dark mode support</li>
+                                <li>• Accessibility (WCAG 2.1)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Phase 1 Features & Deliverables -->
+        <section id="phase1-features" class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">9. First-Phase Features & Deliverables</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Core Features (MVP)</h3>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">1. User Authentication</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>✓ Email/password registration and login</li>
+                                <li>✓ Gmail OAuth integration</li>
+                                <li>✓ JWT token-based authentication</li>
+                                <li>✓ Password reset functionality</li>
+                            </ul>
+                        </div>
+
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">2. Multi-Project Management</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>✓ Create, edit, and manage multiple projects</li>
+                                <li>✓ Project sidebar with hover activation</li>
+                                <li>✓ Project switching and context isolation</li>
+                                <li>✓ Project settings and metadata</li>
+                            </ul>
+                        </div>
+
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">3. ChatGPT-Style Interface</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>✓ Chat interface with message history</li>
+                                <li>✓ Real-time AI responses</li>
+                                <li>✓ Project-specific context awareness</li>
+                                <li>✓ Message references to emails/documents</li>
+                            </ul>
+                        </div>
+
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">4. Email Integration</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>✓ Gmail OAuth connection</li>
+                                <li>✓ Email ingestion and storage</li>
+                                <li>✓ Email categorization by project</li>
+                                <li>✓ Email viewing interface</li>
+                                <li>✓ Email composition and sending</li>
+                                <li>✓ Contact directory integration</li>
+                            </ul>
+                        </div>
+
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">5. Document Management</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>✓ Document upload (drag-and-drop)</li>
+                                <li>✓ AWS S3 storage integration</li>
+                                <li>✓ Document repository per project</li>
+                                <li>✓ Document viewing and download</li>
+                                <li>✓ Document metadata and categorization</li>
+                                <li>✓ PDF text extraction for AI context</li>
+                            </ul>
+                        </div>
+
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">6. AI Processing</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>✓ AI chat with project context</li>
+                                <li>✓ Email and document referencing</li>
+                                <li>✓ Context validation and isolation</li>
+                                <li>✓ AI-powered email suggestions</li>
+                                <li>✓ Document analysis and insights</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Technical Deliverables</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Backend</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Complete Django REST API</li>
+                                <li>• Database migrations</li>
+                                <li>• Celery task workers</li>
+                                <li>• API documentation (Swagger/OpenAPI)</li>
+                                <li>• Unit and integration tests</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Frontend</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Complete React application</li>
+                                <li>• Responsive UI components</li>
+                                <li>• State management setup</li>
+                                <li>• API integration</li>
+                                <li>• Component documentation</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Infrastructure</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Docker configuration</li>
+                                <li>• AWS S3 bucket setup</li>
+                                <li>• Database configuration</li>
+                                <li>• Environment variable management</li>
+                                <li>• Deployment scripts</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">Documentation</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Architecture document (this document)</li>
+                                <li>• API documentation</li>
+                                <li>• Setup and deployment guide</li>
+                                <li>• User guide</li>
+                                <li>• Developer documentation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Success Criteria</h3>
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li>✓ Users can create and manage multiple projects</li>
+                            <li>✓ Gmail emails are automatically ingested and categorized</li>
+                            <li>✓ Documents can be uploaded and stored in S3</li>
+                            <li>✓ AI chat provides project-specific insights</li>
+                            <li>✓ No data leakage between projects</li>
+                            <li>✓ All project data is retained for historical reference</li>
+                            <li>✓ Platform is usable for daily construction management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline & Next Steps -->
+        <section class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Timeline & Next Steps</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Development Phases</h3>
+                    <div class="space-y-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-semibold text-gray-900">Phase 1: Foundation (Weeks 1-2)</h4>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">In Progress</span>
+                            </div>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Project setup and infrastructure</li>
+                                <li>• Database schema implementation</li>
+                                <li>• Authentication system</li>
+                                <li>• Basic API endpoints</li>
+                            </ul>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-semibold text-gray-900">Phase 2: Core Features (Weeks 3-5)</h4>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Planned</span>
+                            </div>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Project management features</li>
+                                <li>• Document upload and storage</li>
+                                <li>• Email integration (Gmail OAuth)</li>
+                                <li>• Basic chat interface</li>
+                            </ul>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-semibold text-gray-900">Phase 3: AI Integration (Weeks 6-7)</h4>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Planned</span>
+                            </div>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• AI chat implementation</li>
+                                <li>• Context building and management</li>
+                                <li>• Document text extraction</li>
+                                <li>• Email categorization</li>
+                            </ul>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-semibold text-gray-900">Phase 4: Polish & Testing (Week 8)</h4>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Planned</span>
+                            </div>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• UI/UX refinements</li>
+                                <li>• Performance optimization</li>
+                                <li>• Comprehensive testing</li>
+                                <li>• Documentation completion</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Information Needed</h3>
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li>• Gmail API credentials (OAuth client ID/secret)</li>
+                            <li>• AWS account details and S3 bucket configuration</li>
+                            <li>• OpenAI/Anthropic API key</li>
+                            <li>• Domain name for production deployment</li>
+                            <li>• Sample project data (if available)</li>
+                            <li>• Preferred deployment environment (AWS, other cloud provider)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="text-center text-gray-500 text-sm mt-8">
+            <p>This document serves as the shared blueprint for the Construction Assistant platform development.</p>
+            <p class="mt-2">Last updated: 2024 | Version 1.0.0</p>
+        </div>
+    </div>
+</body>
+</html>
+
